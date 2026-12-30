@@ -65,7 +65,7 @@ wifi:
   domain: !secret wifi_domain
   enable_rrm: true
   enable_btm: true
-  reboot_timeout: 5min
+  reboot_timeout: 0s   # a reboot would clear the graphs and alert timers during an outage
   power_save_mode: none
   fast_connect: true
   ap:
