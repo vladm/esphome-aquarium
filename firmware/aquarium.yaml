@@ -1,0 +1,109 @@
+# Aquarium monitor on a Seeed EE05 (XIAO ESP32-S3 Plus) with a 4.26" mono ePaper.
+# Plan and pin map: ../docs/implementation-plan.md
+
+substitutions:
+  # Which file in packages/ drives the display:
+  #   display            normal
+  #   display-test-card  ESPHome's built-in test card, for first bring-up
+  # Override for one build with: esphome -s display_package display-test-card run aquarium.yaml
+  display_package: display
+
+packages:
+  display: !include packages/${display_package}.yaml
+
+esphome:
+  name: aquarium
+  friendly_name: Aquarium
+  min_version: 2026.12.3
+
+esp32:
+  board: seeed_xiao_esp32s3
+  flash_size: 16MB   # the Plus has 16 MB; the board definition assumes 8 MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  # GPIO43 is the default UART TX pin, but here it switches the 3.3 V rail
+  hardware_uart: USB_SERIAL_JTAG
+
+# Switched 3.3 V rail for the display and the header's 3V3 pin. Always on, and
+# started before the buses so sensors are powered when they are first scanned.
+power_supply:
+  - id: rail_3v3
+    pin: GPIO43
+    enable_on_boot: true
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  reboot_timeout: 0s   # keep running when Home Assistant is down or not set up yet
+
+ota:
+  - platform: esphome
+    encryption:        # uses the api key
+
+globals:
+  - id: key1_presses
+    type: int
+  - id: key2_presses
+    type: int
+  - id: key3_presses
+    type: int
+
+script:
+  # The display refuses an update while one is running, so wait for it. Presses
+  # made during a refresh are combined into one refresh afterwards.
+  - id: refresh_display
+    mode: restart
+    then:
+      - wait_until:
+          not:
+            epaper_spi.is_updating: epaper
+      - component.update: epaper
+
+# Active low, with 10k pull-ups on the board. ESPHome warns that GPIO3 is a
+# strapping pin; that is expected.
+# Phase 1 only counts presses. Page change (Key1) and maintenance mode (Key2)
+# come in phase 4.
+binary_sensor:
+  - platform: gpio
+    id: key1
+    pin:
+      number: GPIO2
+      inverted: true
+    filters:
+      - delayed_on_off: 20ms
+    on_press:
+      - lambda: id(key1_presses)++;
+      - script.execute: refresh_display
+
+  - platform: gpio
+    id: key2
+    pin:
+      number: GPIO3
+      inverted: true
+    filters:
+      - delayed_on_off: 20ms
+    on_press:
+      - lambda: id(key2_presses)++;
+      - script.execute: refresh_display
+
+  - platform: gpio
+    id: key3
+    pin:
+      number: GPIO8
+      inverted: true
+    filters:
+      - delayed_on_off: 20ms
+    on_press:
+      - lambda: id(key3_presses)++;
+      - epaper_spi.full_update_next: epaper
+      - script.execute: refresh_display

@@ -1,0 +1,13 @@
+# First bring-up: ESPHome's built-in test card, full refresh only. It is drawn
+# once after boot, and again on each button press.
+
+spi:
+  clk_pin: GPIO7
+  mosi_pin: GPIO9
+
+display:
+  - platform: epaper_spi
+    id: epaper
+    model: seeed-ee04-mono-4.26   # also sets CS, DC, RESET and BUSY; same pins on the EE05
+    show_test_card: true
+    full_update_every: 1

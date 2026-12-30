@@ -1,0 +1,78 @@
+# Display, phase 1: a test page to check sharpness and partial refresh.
+# The real layout replaces it in phase 4.
+
+spi:
+  clk_pin: GPIO7
+  mosi_pin: GPIO9
+
+font:
+  - file: "gfonts://Roboto"
+    id: font_small
+    size: 18
+  - file: "gfonts://Roboto"
+    id: font_medium
+    size: 28
+  - file: "gfonts://Roboto@700"
+    id: font_large
+    size: 64
+
+display:
+  - platform: epaper_spi
+    id: epaper
+    model: seeed-ee04-mono-4.26   # also sets CS, DC, RESET and BUSY; same pins on the EE05
+    update_interval: 5min
+    full_update_every: 12         # the rest are partial, so a full refresh about once an hour
+    lambda: |-
+      // The page is cleared to white, and white is also the default drawing
+      // color, so black has to be given explicitly.
+      const Color black = Color::BLACK;
+      const Color white = Color::WHITE;
+      const int w = it.get_width();
+      const int h = it.get_height();
+
+      // Outermost pixels: all four edges should be visible
+      it.rectangle(0, 0, w, h, black);
+
+      it.print(20, 12, id(font_medium), black, "AQUARIUM  display test");
+      it.printf(w - 20, 18, id(font_small), black, TextAlign::TOP_RIGHT, "ESPHome %s", ESPHOME_VERSION);
+      it.horizontal_line(20, 54, w - 40, black);
+
+      // Text sharpness, and an inverted banner like the future alerts
+      it.print(20, 62, id(font_large), black, "24.3 C");
+      it.print(20, 142, id(font_medium), black, "The quick brown fox 0123456789");
+      it.print(20, 180, id(font_small), black, "The quick brown fox jumps over the lazy dog 0123456789");
+      it.filled_rectangle(20, 212, 440, 44, black);
+      it.print(32, 217, id(font_medium), white, "Inverted text");
+
+      // Lines 1, 2 and 3 px wide with equal gaps, then a 1 px checkerboard
+      for (int px = 1; px <= 3; px++) {
+        const int x = 500 + (px - 1) * 90;
+        for (int i = 0; i < 72; i += 2 * px)
+          it.filled_rectangle(x + i, 66, px, 80, black);
+      }
+      for (int y = 0; y < 80; y++) {
+        for (int x = y % 2; x < 252; x += 2)
+          it.draw_pixel_at(500 + x, 166 + y, black);
+      }
+
+      // Values that change, to check partial refresh
+      it.horizontal_line(20, 272, w - 40, black);
+      const int presses[] = {id(key1_presses), id(key2_presses), id(key3_presses)};
+      const char *const actions[] = {"partial refresh", "partial refresh", "full refresh"};
+      for (int i = 0; i < 3; i++) {
+        const int x = 20 + i * 260;
+        it.printf(x, 282, id(font_small), black, "Key%d: %s", i + 1, actions[i]);
+        it.printf(x, 304, id(font_large), black, "%d", presses[i]);
+      }
+
+      it.horizontal_line(20, 388, w - 40, black);
+      const uint32_t minutes = millis() / 60000;
+      it.printf(20, 398, id(font_small), black, "Uptime %u h %02u min", (unsigned) (minutes / 60), (unsigned) (minutes % 60));
+      char ip[network::IP_ADDRESS_BUFFER_SIZE] = "no Wi-Fi";
+      if (network::is_connected())
+        network::get_ip_addresses()[0].str_to(ip);
+      it.printf(20, 424, id(font_small), black, "IP %s", ip);
+      // Changes when the config changes, so it shows whether an OTA update took effect
+      char built[Application::BUILD_TIME_STR_SIZE];
+      App.get_build_time_string(built);
+      it.printf(20, 450, id(font_small), black, "Built %s", built);

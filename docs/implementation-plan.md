@@ -1,6 +1,6 @@
 # Aquarium monitor: implementation plan
 
-Status: **draft for review**. No firmware or hardware work has started.
+Status: phase 1 firmware is written and compiles. Nothing has been tested on hardware yet.
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
 freshwater guppy tank, publishes them to Home Assistant (HA) through ESPHome, and shows
@@ -100,6 +100,7 @@ firmware/
   packages/sensors.yaml    raw sensors, filters, calibration
   packages/alerts.yaml     thresholds, alert logic, maintenance mode
   packages/display.yaml    ePaper, fonts, graphs, layout
+  packages/display-test-card.yaml  built-in test card, for display bring-up
   secrets.yaml.example     template; the real secrets.yaml is git-ignored
 ```
 
@@ -259,7 +260,8 @@ A carrier PCB stays optional after phase 8, for looks rather than function.
 
 - **Verified:** EE05 pin map against Seeed's netlist; a draft ESPHome config using these
   pins, the display model and `power_supply` passes `esphome config`.
-- **Not verified:** nothing has been compiled or run on hardware. Flow sensor output type,
+- **Compiles:** the phase 1 firmware, on ESPHome 2026.12.3 (about 10% of an app slot).
+- **Not verified:** nothing has been run on hardware. Flow sensor output type,
   panel behaviour on the EE05 and ultrasonic placement need the tests above.
 
 ## 8. To measure or confirm
