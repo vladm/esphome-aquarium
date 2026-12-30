@@ -3,19 +3,23 @@
 Status: **draft for review**. No firmware or hardware work has started.
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
-freshwater shrimp tank, publishes them to Home Assistant (HA) through ESPHome, and shows
-readings, 24 h graphs and alerts on a 4.26" ePaper display. Powered by USB.
+freshwater guppy tank, publishes them to Home Assistant (HA) through ESPHome, and shows
+readings, 24 h graphs and alerts on a 4.26" ePaper display. Powered by USB, in a 3D-printed
+enclosure designed in Fusion 360.
 
 ## 1. Decisions
 
 | Topic | Decision | Why |
 |---|---|---|
 | Custom PCB | **Not needed.** Perfboard with plug-in connectors | All sensors fit on free EE05 header pins; the only added parts are 4 resistors and a few capacitors |
-| Tank | Freshwater with shrimp | TDS sensor range (0-1000 ppm) fits. No brass or copper in the water path |
+| Tank | Freshwater, guppies only for now | TDS sensor range (0-1000 ppm) fits. Still no brass or copper in the water path, so shrimp can be added later |
+| Filter | Fluval 206 | Rated 780 L/h = 13 L/min (about 72 Hz from the sensor). Real flow will be lower, but should be well above the sensor's 1 L/min minimum |
 | Flow | Inline on the canister filter's return hose | Hall sensor needs a hose. The return side carries filtered water, so less debris |
 | Level | A02YYUW above the open-top tank | Non-contact |
 | Graphs | ESPHome `graph`, RAM only, empty after a reboot | No custom code. HA keeps the full history |
 | Alerts | Decided on the device, shown on screen, exposed to HA | On-screen alerts still work when Wi-Fi or HA is down. HA sends phone notifications |
+| Limits and units | Set in the firmware config; Celsius and litres by default | One place to edit, then update over the air |
+| Enclosure | 3D-printed, parametric Fusion 360 design kept in this repo | See section 4 |
 | Power | USB-C, 5 V, 1 A or more | The header provides 5 V for the flow sensor |
 
 ## 2. Hardware
@@ -30,10 +34,12 @@ readings, 24 h graphs and alerts on a 4.26" ePaper display. Powered by USB.
 | DS18B20, waterproof | chosen | Use a stainless probe with an intact seal; replace it if it rusts |
 | DFRobot A02YYUW | chosen | 3-450 cm, 60 degree sensing angle |
 | 3/4" plastic Hall flow sensor, 1-60 L/min | bought | 5-24 V supply, F(Hz) = 5.5 x L/min, so 330 pulses per litre |
-| 2 plastic adapters, G3/4 to hose barb, plus hose clamps | **to buy** | Barb must match the canister hose. **Not brass.** Check the thread gender on the sensor first |
+| 2 plastic adapters, G3/4 to hose barb, plus hose clamps | **to buy** | **Measure the hose bore first:** sellers list Fluval 206 hose as both 14.5 mm and 16 mm. **Not brass.** Check the thread gender on the sensor |
+| Short length of smooth hose | **may be needed** | The Fluval hose is ribbed, and a clamp may not seal on ribs. Test the joint before relying on it |
 | Resistors: 2x 4.7k, 1x 10k, 1x 20k | to buy | |
 | Capacitors: 1x 10 nF, 1x 100 nF, 1x 10 uF | to buy | Flow filter and supply decoupling |
-| Perfboard, 2x 7-pin 2.54 mm headers, keyed connectors, enclosure, cable glands | to buy | |
+| Perfboard, 2x 7-pin 2.54 mm headers, keyed connectors, cable glands, M2 screws | to buy | |
+| Filament, PETG or ASA | to buy | Handles warmth and humidity better than PLA |
 
 ### Pin map
 
@@ -90,12 +96,33 @@ Baseline: ESPHome 2026.12.3 with the ESP-IDF framework.
 
 ```
 firmware/
-  aquarium.yaml            substitutions, board, Wi-Fi, API, OTA, package includes
+  aquarium.yaml            settings (limits, units), board, Wi-Fi, API, OTA, package includes
   packages/sensors.yaml    raw sensors, filters, calibration
   packages/alerts.yaml     thresholds, alert logic, maintenance mode
   packages/display.yaml    ePaper, fonts, graphs, layout
   secrets.yaml.example     template; the real secrets.yaml is git-ignored
 ```
+
+### Settings
+
+All user settings are substitutions at the top of `aquarium.yaml`:
+
+```yaml
+substitutions:
+  temperature_unit: "C"        # C or F, for the display
+  volume_unit: "L"             # L or gal, for the display
+  temp_min_c: "22.0"
+  temp_max_c: "28.0"
+  tds_min_ppm: "150"
+  tds_max_ppm: "600"
+  flow_stopped_lpm: "1.0"
+  flow_low_percent: "60"
+  level_low_cm: "3.0"
+```
+
+Limits are always written in Celsius and litres. The unit settings change what the ePaper
+shows. HA always receives metric values and converts them to its own unit settings.
+Changing a setting means re-flashing over the air.
 
 ### Startup order
 
@@ -121,16 +148,18 @@ sensor fault.
 
 ### Alerts
 
-Thresholds are HA `number` entities stored on the device. **Starting values need your
-confirmation; they depend on your shrimp species.**
+Limits come from the settings above. The temperature range is for guppies: Seriously Fish
+lists 17-28 C and the OATA care sheet 20-28 C, so 22 C warns early if the heater fails.
+I found no published TDS range for guppies. The TDS limits are placeholders to reset around
+your tank's normal reading after calibration. Revisit both before adding shrimp.
 
 | Alert | Starting rule |
 |---|---|
 | Filter stopped | Below 1 L/min for 2 min |
 | Filter flow low | Below 60% of the calibrated clean-filter flow for 30 min |
-| Temperature | Below 20 C or above 26 C for 10 min |
+| Temperature | Below 22 C or above 28 C for 10 min, clears 0.5 C inside the range |
 | Water low | 3 cm below full for 10 min |
-| TDS | Outside 150-300 ppm for 1 h |
+| TDS | Outside 150-600 ppm for 1 h |
 | Sensor fault | No valid reading for 2 min |
 
 Buttons: Key1 changes page, Key2 toggles maintenance mode (mutes alerts for 60 min during
@@ -158,7 +187,39 @@ filter cleaning or water changes), Key3 forces a full display refresh.
   and button presses refresh immediately. Waveshare advises at least 180 s between
   routine refreshes for its 4.26" panel.
 
-## 4. Phases
+## 4. Enclosure
+
+Designed in Fusion 360 with user parameters, printed in PETG or ASA. It sits near the
+aquarium, within reach of the 83 cm TDS probe lead.
+
+```
+enclosure/
+  aquarium-monitor.f3d     Fusion source
+  aquarium-monitor.step    neutral copy for other CAD tools
+  *.3mf                    print files: front, back, sensor mount
+```
+
+| Item | Size | Source |
+|---|---|---|
+| EE05 board | 52.2 x 25.0 mm | Seeed KiCad file |
+| EE05 mounting holes | 4 holes, 2.5 mm, spaced 27.1 x 21.0 mm | Seeed KiCad file |
+| TDS signal board | 42 x 32 mm | DFRobot |
+| ePaper outline | 105.33 x 62.37 x 0.93 mm | Good Display GDEQ0426T82, **assumed equivalent; measure the Seeed panel** |
+| ePaper active area | 92.8 x 55.68 mm | same, **measure** |
+| Perfboard, connectors | set in phase 5 | measure the finished board |
+
+Requirements:
+
+- Front window sized to the active area, with the glass supported on a flat ledge and no
+  pressure points. Leave room for the ribbon cable to bend gently.
+- USB-C, reset and the three buttons reachable from outside. The buttons are on both long
+  edges of the EE05, so the design needs printed plungers or flexible tabs.
+- All cables leave from the bottom through glands or strain reliefs. No openings on top.
+- Low vents only. Splash-resistant, not waterproof.
+- Keep the Wi-Fi antenna away from metal and cables.
+- A separate clip-on mount holds the A02YYUW about 10 cm above the water.
+
+## 5. Phases
 
 Each phase ends with a check that must pass before the next one starts.
 
@@ -172,15 +233,18 @@ Each phase ends with a check that must pass before the next one starts.
    *Done when:* results are recorded in `docs/calibration.md`.
 4. **Display and alerts.** Full layout, graphs, thresholds, maintenance mode.
    *Done when:* every alert has been triggered on purpose, including with Wi-Fi off.
-5. **Perfboard and enclosure.** Solder, fit connectors, mount away from splashes.
-   *Done when:* the flow sensor passes the 24 h leak test and all readings match phase 3.
-6. **Home Assistant.** Dashboard and phone notification examples.
+5. **Perfboard and flow plumbing.** Solder, fit connectors, install the flow sensor.
+   *Done when:* the flow joint passes the 24 h leak test and all readings match phase 3.
+6. **Enclosure.** Measure the real parts, model in Fusion, print a small test piece for the
+   window and buttons, then print the full case and the level sensor mount.
+   *Done when:* everything fits, buttons work, and the level reading is stable in its mount.
+7. **Home Assistant.** Dashboard and phone notification examples.
    *Done when:* a stopped filter sends a phone notification.
-7. **One-week soak test** on the tank. Review false alerts and tune the thresholds.
+8. **One-week soak test** on the tank. Review false alerts and tune the thresholds.
 
-A carrier PCB stays optional after phase 7, for looks rather than function.
+A carrier PCB stays optional after phase 8, for looks rather than function.
 
-## 5. Risks
+## 6. Risks
 
 | Risk | Response |
 |---|---|
@@ -191,20 +255,18 @@ A carrier PCB stays optional after phase 7, for looks rather than function.
 | Seeed panel behaves differently on the EE05 | A forum user has this panel working with ESPHome on another Seeed driver board. Phase 1 tests it first |
 | The device itself loses power or crashes | HA alerts when the device is unavailable for 5 min |
 
-## 6. What has and has not been verified
+## 7. What has and has not been verified
 
 - **Verified:** EE05 pin map against Seeed's netlist; a draft ESPHome config using these
   pins, the display model and `power_supply` passes `esphome config`.
 - **Not verified:** nothing has been compiled or run on hardware. Flow sensor output type,
   panel behaviour on the EE05 and ultrasonic placement need the tests above.
 
-## 7. Open questions
+## 8. To measure or confirm
 
-1. Canister model and hose size? (sets the adapters and the normal flow)
-2. Where will the display sit? *Assumed:* on the stand or a shelf within reach of the
-   83 cm TDS lead, away from splashes.
-3. Shrimp species, and the temperature and TDS ranges you aim for?
-4. Units: *assumed* Celsius, litres and centimetres.
+1. Inner diameter of the Fluval hose, and the thread gender on the flow sensor, before buying adapters.
+2. Outline and active area of the actual ePaper panel, before modelling the case.
+3. Normal TDS of the tank and normal filter flow, during calibration.
 
 ## Sources
 
@@ -215,3 +277,7 @@ A carrier PCB stays optional after phase 7, for looks rather than function.
 - [DFRobot A02YYUW](https://wiki.dfrobot.com/_A02YYUW_Waterproof_Ultrasonic_Sensor_SKU_SEN0311)
 - [DFRobot TDS sensor](https://wiki.dfrobot.com/Gravity__Analog_TDS_Sensor___Meter_For_Arduino_SKU__SEN0244)
 - [Waveshare 4.26" manual (refresh guidance)](https://www.waveshare.com/wiki/4.26inch_e-Paper_HAT_Manual)
+- [Guppy profile, Seriously Fish](https://seriouslyfish.com/species/poecilia-reticulata)
+- [Guppy care sheet, OATA](https://ornamentalfish.org/wp-content/uploads/Guppies-and-mollies-Sept-2022.pdf)
+- [Fluval 206 flow rating](https://www.tropicalfishsite.com/?p=1975)
+- [Good Display GDEQ0426T82 dimensions](https://www.good-display.com/product/457.html)
