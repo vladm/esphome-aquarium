@@ -2,6 +2,8 @@
 # Plan and pin map: ../docs/implementation-plan.md
 
 substitutions:
+  device_name: aquarium
+
   # Which file in packages/ drives the display:
   #   display            normal
   #   display-test-card  ESPHome's built-in test card, for first bring-up
@@ -12,7 +14,7 @@ packages:
   display: !include packages/${display_package}.yaml
 
 esphome:
-  name: aquarium
+  name: ${device_name}
   friendly_name: Aquarium
   min_version: 2026.12.3
 
@@ -37,10 +39,6 @@ power_supply:
     pin: GPIO43
     enable_on_boot: true
 
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-
 api:
   encryption:
     key: !secret api_encryption_key
@@ -49,6 +47,32 @@ api:
 ota:
   - platform: esphome
     encryption:        # uses the api key
+
+web_server:
+  port: 80
+  version: 3
+  local: true
+  ota: false
+  auth:
+    username: !secret web_username
+    password: !secret web_password
+    type: digest
+
+wifi:
+  networks:
+    - ssid: !secret wifi_ssid
+      password: !secret wifi_password
+  domain: !secret wifi_domain
+  enable_rrm: true
+  enable_btm: true
+  reboot_timeout: 5min
+  power_save_mode: none
+  fast_connect: true
+  ap:
+    ssid: "${device_name} Hotspot"
+    password: !secret wifi_fallback_password
+
+captive_portal:
 
 globals:
   - id: key1_presses

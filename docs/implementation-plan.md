@@ -260,7 +260,7 @@ A carrier PCB stays optional after phase 8, for looks rather than function.
 
 - **Verified:** EE05 pin map against Seeed's netlist; a draft ESPHome config using these
   pins, the display model and `power_supply` passes `esphome config`.
-- **Compiles:** the phase 1 firmware, on ESPHome 2026.12.3 (about 10% of an app slot).
+- **Compiles:** the phase 1 firmware, on ESPHome 2026.12.3 (about 12% of an app slot).
 - **Not verified:** nothing has been run on hardware. Flow sensor output type,
   panel behaviour on the EE05 and ultrasonic placement need the tests above.
 
