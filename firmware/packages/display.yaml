@@ -1,4 +1,4 @@
-# Display, phase 1: a test page to check sharpness and partial refresh.
+# Display test page: sharpness, partial refresh and the current sensor readings.
 # The real layout replaces it in phase 4.
 
 spi:
@@ -38,7 +38,7 @@ display:
       it.horizontal_line(20, 54, w - 40, black);
 
       // Text sharpness, and an inverted banner like the future alerts
-      it.print(20, 62, id(font_large), black, "24.3 C");
+      it.print(20, 62, id(font_large), black, "Sample 123");
       it.print(20, 142, id(font_medium), black, "The quick brown fox 0123456789");
       it.print(20, 180, id(font_small), black, "The quick brown fox jumps over the lazy dog 0123456789");
       it.filled_rectangle(20, 212, 440, 44, black);
@@ -76,3 +76,16 @@ display:
       char built[Application::BUILD_TIME_STR_SIZE];
       App.get_build_time_string(built);
       it.printf(20, 450, id(font_small), black, "Built %s", built);
+
+      // Sensor readings, "--" when unavailable
+      auto reading = [&](int x, int y, const char *label, float value, int decimals, const char *unit) {
+        if (std::isnan(value)) {
+          it.printf(x, y, id(font_medium), black, "%s --", label);
+        } else {
+          it.printf(x, y, id(font_medium), black, "%s %.*f %s", label, decimals, value, unit);
+        }
+      };
+      reading(330, 396, "Temp", id(water_temperature).state, 1, "C");
+      reading(330, 434, "Flow", id(filter_flow).state, 1, "L/min");
+      reading(570, 396, "TDS", id(tds).state, 0, "ppm");
+      reading(570, 434, "Level", id(water_level).state, 1, "cm");

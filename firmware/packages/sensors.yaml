@@ -1,0 +1,74 @@
+# Sensors and their conversions. Wiring and pin map: ../../docs/implementation-plan.md
+# The calibration values are substitutions in aquarium.yaml.
+
+one_wire:
+  - platform: gpio
+    pin: GPIO40
+
+uart:   # A02YYUW sends on its own, so there is no TX pin
+  rx_pin: GPIO12
+  baud_rate: 9600
+
+sensor:
+  - platform: dallas_temp
+    id: water_temperature
+    name: Water temperature
+    update_interval: 30s
+    filters:
+      - filter_out: nan     # one bad read is not a fault
+      - timeout: 2min
+
+  - platform: pulse_counter
+    id: filter_flow
+    name: Filter flow
+    pin: GPIO13
+    update_interval: 10s
+    unit_of_measurement: L/min
+    device_class: volume_flow_rate
+    icon: mdi:pump
+    accuracy_decimals: 1
+    filters:
+      - multiply: !lambda return 1.0f / float(${flow_pulses_per_litre});
+
+  - platform: a02yyuw
+    id: water_distance
+    name: Water distance
+    entity_category: diagnostic
+    filters:
+      - median: {window_size: 31, send_every: 30, send_first_at: 15}   # about 3 s
+      - throttle: 10s
+      - timeout: 2min
+
+  - platform: template
+    id: water_level
+    name: Water level
+    unit_of_measurement: cm
+    device_class: distance
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    # above full = positive, below full = negative
+    lambda: return float(${level_full_distance_cm}) - id(water_distance).state / 10.0f;
+
+  - platform: adc
+    id: tds_voltage
+    name: TDS voltage
+    entity_category: diagnostic
+    pin: GPIO5
+    attenuation: 12db
+    samples: 32
+    update_interval: 2s
+    accuracy_decimals: 3
+    filters:
+      - median: {window_size: 15, send_every: 15}
+
+  - platform: template
+    id: tds
+    name: TDS
+    unit_of_measurement: ppm
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: |-
+      const float v = id(tds_voltage).state / (1.0f + 0.02f * (id(water_temperature).state - 25.0f));
+      return (133.42f * v * v * v - 255.86f * v * v + 857.39f * v) * 0.5f * float(${tds_k});

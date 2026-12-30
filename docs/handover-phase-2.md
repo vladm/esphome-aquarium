@@ -7,12 +7,12 @@ Written 2026-12-30, at commit `ca8bdcc`. Read this with the
 
 | Item | State |
 |---|---|
-| Phase 1 firmware | Written. Rebuilt from a clean copy: compiles on ESPHome 2026.12.3, 11.8% of the app slot. The test-card variant validates but was not compiled |
+| Phase 1 firmware | Written. Rebuilt from a clean copy: compiles on ESPHome 2026.12.3, 11.8% of the app slot. The test-card variant compiles too, with the phase 2 sensors included |
 | Phase 1 hardware checks | **Not done, no hardware yet.** Phase 1 is code-complete, not finished |
-| Phase 2 firmware | Not in the repo. The draft below compiles together with phase 1 (12.4%) |
+| Phase 2 firmware | Written (part 2a done). Compiles together with phase 1, 12.4% of the app slot |
 | Hardware | None on hand |
 
-Phase 2 therefore has two parts. **2a** can be done now. **2b** waits for hardware, and
+Phase 2 therefore has two parts. **2a** is done. **2b** waits for hardware, and
 starts with the phase 1 checks.
 
 ## Working agreement
@@ -22,7 +22,10 @@ starts with the phase 1 checks.
 - To validate or compile without real credentials, copy `firmware/` to a temporary folder
   and use dummy secrets there. The API key must be valid base64: `openssl rand -base64 32`.
 
-## 2a. Firmware, no hardware needed
+## 2a. Firmware, no hardware needed (done)
+
+The steps and draft are kept for reference. The current code is in
+[`firmware/packages/sensors.yaml`](../firmware/packages/sensors.yaml).
 
 1. Create `firmware/packages/sensors.yaml` from the draft below.
 2. In `aquarium.yaml`, add `sensors: !include packages/sensors.yaml` under `packages:`,

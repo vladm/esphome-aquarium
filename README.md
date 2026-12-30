@@ -2,7 +2,7 @@
 
 ESP32-S3 aquarium monitor with ESPHome, Home Assistant and an ePaper display.
 
-Status: phase 1 (board and display) compiles, not yet tested on hardware. See the [implementation plan](docs/implementation-plan.md).
+Status: the phase 1 (board and display) and phase 2 (sensors) firmware compiles. Nothing has been tested on hardware yet. See the [implementation plan](docs/implementation-plan.md).
 
 ## Build and flash
 

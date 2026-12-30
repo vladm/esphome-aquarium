@@ -1,7 +1,7 @@
 # Aquarium monitor: implementation plan
 
-Status: phase 1 firmware is written and compiles. Nothing has been tested on hardware yet.
-Next: [phase 2 handover](handover-phase-2.md).
+Status: phase 1 and 2 firmware is written and compiles. Nothing has been tested on hardware yet.
+Next: the bench test, part 2b of the [phase 2 handover](handover-phase-2.md), when hardware arrives.
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
 freshwater guppy tank, publishes them to Home Assistant (HA) through ESPHome, and shows
@@ -261,7 +261,8 @@ A carrier PCB stays optional after phase 8, for looks rather than function.
 
 - **Verified:** EE05 pin map against Seeed's netlist; a draft ESPHome config using these
   pins, the display model and `power_supply` passes `esphome config`.
-- **Compiles:** the phase 1 firmware, on ESPHome 2026.12.3 (about 12% of an app slot).
+- **Compiles:** the phase 1 and 2 firmware, on ESPHome 2026.12.3 (about 12% of an app slot).
+- **Checked in a simulated render:** the test page fits, and shows `--` for missing readings.
 - **Not verified:** nothing has been run on hardware. Flow sensor output type,
   panel behaviour on the EE05 and ultrasonic placement need the tests above.
 

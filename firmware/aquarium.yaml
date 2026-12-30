@@ -10,8 +10,14 @@ substitutions:
   # Override for one build with: esphome -s display_package display-test-card run aquarium.yaml
   display_package: display
 
+  # Calibration, measured in phase 3
+  flow_pulses_per_litre: "330"     # from the sensor listing, F = 5.5 x L/min
+  tds_k: "1.0"
+  level_full_distance_cm: "10.0"   # sensor to water surface when the tank is full
+
 packages:
   display: !include packages/${display_package}.yaml
+  sensors: !include packages/sensors.yaml
 
 esphome:
   name: ${device_name}
