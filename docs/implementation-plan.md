@@ -61,6 +61,8 @@ Header power: J4-5 = switched 3.3 V, J4-6 = GND, J4-7 = 5 V from USB.
 
 ### Sensor wiring
 
+Full schematic: [PDF](../hardware/wiring/aquarium-wiring.pdf), [KiCad project](../hardware/wiring/aquarium-wiring.kicad_pro). Summary:
+
 ```
 DS18B20   VDD - 3V3    GND - GND    DATA - GPIO40, with 4.7k from DATA to 3V3
 TDS       VCC - 3V3    GND - GND    AOUT (0-2.3 V) - GPIO5

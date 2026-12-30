@@ -145,7 +145,7 @@ Use the board and display only, with no sensors connected. Follow the README.
 
 ### Then add one sensor at a time
 
-**Disconnect USB before changing any wiring.** Wiring is in section 2 of the plan.
+**Disconnect USB before changing any wiring.** Schematic: [PDF](../hardware/wiring/aquarium-wiring.pdf), [KiCad project](../hardware/wiring/aquarium-wiring.kicad_pro).
 
 | Order | Sensor | Check | If it fails |
 |---|---|---|---|
@@ -156,8 +156,9 @@ Use the board and display only, with no sensors connected. Follow the README.
 
 Flow sensor, before connecting GPIO13:
 
-1. Connect 5 V, GND and the resistor network, but **leave GPIO13 disconnected**.
-2. Turn the rotor slowly by blowing gently through the sensor. Measure the divider output
+1. Connect 5 V, GND and the resistor network, but **leave GPIO13 disconnected**
+   (JP1 open on the schematic).
+2. Turn the rotor slowly by blowing gently through the sensor. Measure the divider output (TP1)
    with a multimeter as it switches between low and high.
 3. High must be about 2.6-3.5 V and low near 0 V. **Do not connect GPIO13 if it goes above 3.5 V.**
 4. Connect GPIO13 and check that flow rises when you blow and returns to 0.
@@ -173,11 +174,11 @@ With no water moving, 0 L/min is the correct flow reading.
 - Have ready: a thermometer, a TDS meter or 707 ppm standard solution (DFRobot's
   recommendation), a measuring jug or bucket, a timer and a ruler.
 
-## Prompt for the new chat
+## Prompt for the bench test
 
 ```text
 Work directly on main: commit and push there, no feature branches or pull requests.
 
-Read docs/handover-phase-2.md and docs/implementation-plan.md, then implement part 2a only.
-I don't have the hardware yet, so don't mark any hardware check as done.
+Read docs/handover-phase-2.md and hardware/wiring/aquarium-wiring.pdf. The hardware is here.
+Walk me through part 2b one step at a time, and wait for my result before each next step.
 ```

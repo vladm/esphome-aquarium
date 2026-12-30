@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "aquarium-wiring")(type "KiCad")(uri "${KIPRJMOD}/aquarium-wiring.kicad_sym")(options "")(descr "Boards and sensors for the aquarium monitor"))
+)
