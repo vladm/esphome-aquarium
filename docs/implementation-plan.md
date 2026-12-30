@@ -204,7 +204,7 @@ enclosure/
 | EE05 board | 52.2 x 25.0 mm | Seeed KiCad file |
 | EE05 mounting holes | 4 holes, 2.5 mm, spaced 27.1 x 21.0 mm | Seeed KiCad file |
 | TDS signal board | 42 x 32 mm | DFRobot |
-| ePaper outline | 105.33 x 62.37 x 0.93 mm | Good Display GDEQ0426T82, **assumed equivalent; measure the Seeed panel** |
+| ePaper glass, ribbon cable extends beyond it | 105.33 x 62.37 mm, about 0.9 mm thick | Good Display GDEQ0426T82, **assumed equivalent; measure the Seeed panel** |
 | ePaper active area | 92.8 x 55.68 mm | same, **measure** |
 | Perfboard, connectors | set in phase 5 | measure the finished board |
 
@@ -280,4 +280,4 @@ A carrier PCB stays optional after phase 8, for looks rather than function.
 - [Guppy profile, Seriously Fish](https://seriouslyfish.com/species/poecilia-reticulata)
 - [Guppy care sheet, OATA](https://ornamentalfish.org/wp-content/uploads/Guppies-and-mollies-Sept-2022.pdf)
 - [Fluval 206 flow rating](https://www.tropicalfishsite.com/?p=1975)
-- [Good Display GDEQ0426T82 dimensions](https://www.good-display.com/product/457.html)
+- [Good Display GDEQ0426T82 datasheet](https://www.laskakit.cz/user/related_files/gdeq0426t82.pdf)
