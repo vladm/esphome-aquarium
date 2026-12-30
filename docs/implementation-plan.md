@@ -1,6 +1,7 @@
 # Aquarium monitor: implementation plan
 
 Status: phase 1 firmware is written and compiles. Nothing has been tested on hardware yet.
+Next: [phase 2 handover](handover-phase-2.md).
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
 freshwater guppy tank, publishes them to Home Assistant (HA) through ESPHome, and shows
