@@ -41,6 +41,7 @@ enclosure designed in Fusion 360.
 | Resistors: 2x 4.7k, 1x 10k, 1x 20k | bought | |
 | Capacitors: 1x 10 nF, 1x 100 nF, 1x 10 uF | bought | Flow filter and supply decoupling |
 | Perfboard, 2x 7-pin 2.54 mm headers, keyed connectors | bought | |
+| 2.54 mm screw terminals for the carrier board: 4x 3-pin | **confirm** | Not needed for the perfboard. Check that the pins fit 1.2 mm holes |
 | Cable glands, M2 screws | to buy | |
 | Filament, PETG or ASA | bought | Handles warmth and humidity better than PLA |
 
@@ -254,10 +255,17 @@ A single-sided board for home CNC milling is laid out and routed in
 [`hardware/wiring/aquarium-wiring.kicad_pcb`](../hardware/wiring/aquarium-wiring.kicad_pcb).
 It could replace the perfboard in phase 5. It has not been milled or tested.
 
-- 64 x 63 mm, copper on the back only, 2 mm tracks (1.5 mm on the 3V3 rail at the top edge), no vias or wire jumpers.
-- The EE05 plugs into two 7-pin sockets. **The rows are 22.30 mm apart (Seeed KiCad file),
+- 64 x 63 mm, copper on the back only, 2 mm tracks, no vias or wire jumpers.
+- The 3V3 rail runs flush with the top edge, with GND copper beside it. Remove burrs there after cutting the outline.
+- The EE05 is soldered to the board with hookup wire, on four M2 spacers about 3 mm high. Sockets would lift it too far for the
+  24 mm ribbon. Only seven wires are needed: J2-1, J2-6 and J4-3 to J4-7. Use wire that fits the EE05's 0.89 mm holes.
+- The screen sits behind the copper side, facing away from the board. The EE05 and the terminals face the back of the case.
+- **The EE05's pin rows are 22.30 mm apart (Seeed KiCad file),
   which is not a multiple of 2.54 mm, so the EE05 does not fit perfboard directly.**
-- J13 (TDS) is rotated 180 degrees compared with the other connectors. Check pin 1 when making the cable.
+- The sensors connect to 2.54 mm screw terminals, with the wires entering from the top edge. The holes are 1.2 mm.
+  Seen from the component side, left to right: J14 (flow) 5V, GND, signal; J12 (level) 3V3, GND, sensor TX;
+  J11 (temperature) 3V3, GND, data; J13 (TDS) signal, 3V3, GND. **The terminals are not keyed and J13 has a different order.
+  Check every wire before powering up.** The level sensor's RX wire has no terminal: insulate its end.
 - JP1 still stays open until TP1 is measured, as in the bench test.
 
 ## 6. Risks

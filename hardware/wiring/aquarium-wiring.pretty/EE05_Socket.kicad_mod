@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Two 1x7 2.54 mm sockets for the Seeed EE05, plus its two far M2 holes. Positions from Seeed's V1.11 board file. Origin: board centre.")
+	(descr "Two 1x7 2.54 mm pad rows for the Seeed EE05, wired with hookup wire, plus its four M2 support holes. Positions from Seeed's V1.11 board file. Origin: board centre.")
 	(property "Reference" "REF**"
 		(at 0 -13.63 0)
 		(layer "F.SilkS")
@@ -97,9 +97,23 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "719e0814-571e-41d5-a617-9c297bcc80ac")
 	)
+	(pad "" np_thru_hole circle
+		(at -3.08 10.5)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "3cea0cc8-b6af-4d6c-b957-bcbc0696394e")
+	)
+	(pad "" np_thru_hole circle
+		(at -3.01 -10.5)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "8985ff7d-725a-42ff-80f0-8c28aa0a47cb")
+	)
 	(pad "J2.1" thru_hole oval
 		(at -23.091 11.121)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -108,7 +122,7 @@
 	)
 	(pad "J2.2" thru_hole oval
 		(at -20.551 11.121)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -117,7 +131,7 @@
 	)
 	(pad "J2.3" thru_hole oval
 		(at -18.011 11.121)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -126,7 +140,7 @@
 	)
 	(pad "J2.4" thru_hole oval
 		(at -15.471 11.121)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -135,7 +149,7 @@
 	)
 	(pad "J2.5" thru_hole oval
 		(at -12.931 11.121)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -144,7 +158,7 @@
 	)
 	(pad "J2.6" thru_hole oval
 		(at -10.391 11.121)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -153,7 +167,7 @@
 	)
 	(pad "J2.7" thru_hole oval
 		(at -7.851 11.121)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -162,7 +176,7 @@
 	)
 	(pad "J4.1" thru_hole oval
 		(at -7.891 -11.179)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -171,7 +185,7 @@
 	)
 	(pad "J4.2" thru_hole oval
 		(at -10.431 -11.179)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -180,7 +194,7 @@
 	)
 	(pad "J4.3" thru_hole oval
 		(at -12.971 -11.179)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -189,7 +203,7 @@
 	)
 	(pad "J4.4" thru_hole oval
 		(at -15.511 -11.179)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -198,7 +212,7 @@
 	)
 	(pad "J4.5" thru_hole oval
 		(at -18.051 -11.179)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -207,7 +221,7 @@
 	)
 	(pad "J4.6" thru_hole oval
 		(at -20.591 -11.179)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -216,7 +230,7 @@
 	)
 	(pad "J4.7" thru_hole oval
 		(at -23.131 -11.179)
-		(size 2 2.8)
+		(size 2 4)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -224,4 +238,37 @@
 		(uuid "3600361d-7c1b-4cc2-8d80-2cecd49d8ed4")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/aquarium-wiring.3dshapes/EE05.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/aquarium-wiring.3dshapes/ePaper_4.26_Panel.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/aquarium-wiring.3dshapes/ePaper_4.26_Ribbon.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

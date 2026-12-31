@@ -881,24 +881,6 @@
 						)
 					)
 				)
-				(pin input line
-					(at -5.08 -10.16 0)
-					(length 5.08)
-					(name "RX"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin output line
 					(at -5.08 -15.24 0)
 					(length 5.08)
@@ -909,7 +891,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2213,7 +2195,7 @@
 		)
 		(uuid "de90c908-0cb8-57e4-bc7a-8457e1012a43")
 	)
-	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nJ12 pin 3 (RX) stays unconnected.\nC2 and C3 go close to the sensor connectors. C3 has polarity."
+	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nLevel sensor RX wire: leave unconnected, insulate the end.\nC2 and C3 go close to the sensor connectors. C3 has polarity."
 		(exclude_from_sim no)
 		(at 17 152 0)
 		(effects
@@ -2272,10 +2254,6 @@
 	(no_connect
 		(at 45.72 43.18)
 		(uuid "43e0cbe0-35d9-5b60-b08e-81478e54917b")
-	)
-	(no_connect
-		(at 241.3 64.77)
-		(uuid "7e1fd1f4-5b28-5c3f-96ea-1cb1de72e5d7")
 	)
 	(no_connect
 		(at 45.72 33.02)
@@ -3264,7 +3242,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "aquarium-wiring:JST_XH_1x03_BigPads"
+		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads_Reversed"
 			(at 246.38 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -3815,7 +3793,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "aquarium-wiring:JST_XH_1x04_BigPads"
+		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads_Reversed"
 			(at 246.38 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -3857,9 +3835,6 @@
 		)
 		(pin "3"
 			(uuid "aa972a37-a5aa-52a2-af83-66cd0fee2e9e")
-		)
-		(pin "4"
-			(uuid "3545ca78-4956-54c8-8dd4-7ed6912f02c9")
 		)
 		(instances
 			(project "aquarium-wiring"
@@ -3985,7 +3960,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "aquarium-wiring:JST_XH_1x03_BigPads"
+		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads"
 			(at 246.38 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -4230,7 +4205,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "aquarium-wiring:JST_XH_1x03_BigPads"
+		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads_Reversed"
 			(at 246.38 124.46 0)
 			(hide yes)
 			(show_name no)
