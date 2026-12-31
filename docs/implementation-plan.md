@@ -2,7 +2,8 @@
 
 Status, 2026-12-31: phase 1 and 2 firmware is written and compiles. The carrier board is laid out,
 but not milled. The enclosure is modelled in Fusion, but not exported or printed. Nothing has been tested on hardware yet.
-Next: measure the real parts and print test pieces, see the [enclosure handover](handover-enclosure.md). The bench test, part 2b of the
+Of the real parts, only the flow jack is measured.
+Next: fit the enclosure to the lowered USB-C breakout, measure the other parts and print test pieces, see the [enclosure handover](handover-enclosure.md). The bench test, part 2b of the
 [phase 2 handover](handover-phase-2.md), starts when hardware arrives.
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
@@ -47,11 +48,13 @@ enclosure designed in Fusion 360.
 | 2.54 mm screw terminals for the carrier board: 3x 3-pin | **confirm** | Check that the pins fit 1.2 mm holes |
 | USB-C breakout, 22 x 12 mm, 6 pins, for the carrier board | bought | Its 5.1k CC resistors are on board. **Measure its hole positions before drilling**: the footprint takes them from a photo |
 | JST PH 2.0 mm 4-pin header, vertical, for the level sensor (J12) | check the sensor's box | DFRobot lists one loose PH2.0-4P connector with the sensor. A side-entry one fits the same holes |
-| 1x 3.5 mm stereo (3-contact) panel jack and plug | to buy | For the flow sensor. Small type with an M6 threaded barrel, PJ-392A style, body up to 8 mm in diameter. The plug's housing can be up to 10 mm wide |
+| 1x 3.5 mm stereo (3-contact) panel jack | bought | For the flow sensor. Measured: thread 5.75 mm in diameter and 4.5 mm long, body 7.8 mm in diameter, 16 mm long without its 7 mm contacts. **Confirm that it has 3 contacts** |
+| 1x 3.5 mm stereo (3-contact) plug | to buy | For the flow sensor's cable. Its housing can be up to 10 mm wide |
 | 3x rubber grommets for the temperature, level and TDS cables | to buy | For a 5.5 mm hole in a 1.5 mm wall, flange up to 7.5 mm. Slit them to fit around the cables |
 | 4x M3 x 8 screws for the case, head up to 6 mm wide; M2 and M3 screws for the boards | to buy | |
 | 4x M3 heat-set inserts, 3 mm long | to buy | For the enclosure front. Longer ones may not fit the 6 mm between the front face and the PCB |
 | 4x M3 spacers, 2.5 mm, nylon | to buy | Hold the TDS signal board on the carrier board |
+| 2x M3 washers, 0.5 mm, and 6 bare 2.54 mm header pins or stiff wire | to buy | Mount the USB-C breakout on the carrier board |
 | Filament, PETG or ASA | bought | Handles warmth and humidity better than PLA |
 
 ### Pin map
@@ -283,7 +286,9 @@ It is built in phase 5. It has not been milled or tested.
 
 - 123 x 66 mm with an M3 hole in each corner, 4 mm from both edges. The holes lie 4.8 mm beyond the short sides of the
   105.33 x 62.37 mm glass, so 8 mm bosses fit beside it. A 27 mm wide notch on the right edge lets the ribbon through.
-- Copper on the back only, 2 mm tracks, no vias or wire jumpers.
+- Copper on the back only, 2 mm tracks, no vias or wire jumpers. The board's teardrop settings suit these wide tracks, so
+  "Set teardrops" can be run again at any time. Only pin 4 of J12 has none: its track is wider than its pad.
+- Some pads were enlarged on the board only. Do not update the footprints from the library, or they shrink again.
 - The screen sits behind the copper side, facing away from the board. The EE05 and the terminals face the back of the case.
   The gap to the screen is about 3 mm: trim all leads and use low-profile M3 screws.
 - Seen from the component side, USB-C (J1) is at the left edge and the ribbon at the right.
@@ -292,12 +297,15 @@ It is built in phase 5. It has not been milled or tested.
   connect both at the same time.** J1 carries power only.
 - There are about 16 mm between the EE05's own USB-C and the TDS signal board: enough for a short or right-angle plug.
   With a longer plug, flash before fitting the TDS board.
-- The TDS signal board (MOD1) stands on four 2.5 mm M3 spacers, level with the USB-C breakout and the EE05, with nothing under it. Its signal connector points at the
+- The TDS signal board (MOD1) stands on four 2.5 mm M3 spacers, level with the EE05, with nothing under it. Its signal connector points at the
   bottom edge and its probe connector at the top edge. Check that nothing on its underside is taller than 2.5 mm.
   Its hole positions were measured from a photo.
 - The USB-C breakout sits 1.5 mm below the middle of the left edge, to leave room for the cables, and sticks out 1 mm past it. Its two screws go through open slots in the edge, because
   whole holes no longer fit there.
-- The EE05 is mounted like the USB-C breakout: soldered on two 7-pin 2.54 mm header strips, whose plastic sets a 2.54 mm gap,
+- The USB-C breakout sits 0.5 mm above the PCB, on a 0.5 mm M3 washer at each screw. Six bare pins (a header without its
+  plastic, or stiff wire) go through both boards: solder them on top of the breakout and on the copper side of the PCB, then
+  trim both ends. Check first that nothing on the breakout's underside is taller than 0.5 mm.
+- The EE05 is soldered on two 7-pin 2.54 mm header strips, whose plastic sets a 2.54 mm gap,
   plus four 2.5 mm high M2 stands. Trim the pins. Do not use sockets: they would lift it too far for the 24 mm ribbon.
   Test that the pins fit the EE05's 0.89 mm holes before soldering.
 - **The EE05's pin rows are 22.30 mm apart (Seeed KiCad file),

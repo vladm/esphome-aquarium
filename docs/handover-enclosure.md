@@ -24,6 +24,7 @@ The board changed to make room for the cables:
 | Board | 123 x 62 | 123 x 66, 2 mm more on each long side |
 | Mounting holes, y | ±27 | ±29, still 4 mm from the edges |
 | USB-C breakout, centre y | 0 | -1.5, away from the plungers |
+| USB-C breakout, gap to the board | 2.54 | 0.5, so its connector is about 2 mm lower |
 
 The ESP board, TDS board, terminals, ribbon notch and all x positions have not moved. The origin is still the centre of
 both the board and the glass.
@@ -35,7 +36,7 @@ both the board and the glass.
 | Carrier board | Laid out and routed, KiCad reports 0 errors. **Not milled, not tested** |
 | Firmware, phases 1 and 2 | Compiles. Not tested on hardware |
 | Enclosure | Modelled in Fusion and checked for overlaps, see [The model](#the-model). **Not exported, not printed** |
-| Dimensions | From board files, datasheets and photos. **None measured on real parts** |
+| Dimensions | From board files, datasheets and photos. **Only the flow jack is measured on the real part** |
 
 ## Working agreement
 
@@ -47,6 +48,7 @@ both the board and the glass.
 ## The model
 
 The Fusion document is called `Enclosure` and is saved in the user's Fusion cloud. The repository has no copy of it yet.
+It is being fitted to the measured flow jack and may be ahead of this file. For values that differ, the model's parameters win, except `usbZ`.
 The closed case is 130 x 72 x 23 mm.
 
 | Component | Contents |
@@ -64,6 +66,9 @@ The closed case is 130 x 72 x 23 mm.
 - **Stand:** print it on its side, with support under the upper hook. A push of about 1.4 N at the centre of the screen tips
   it back, calculated from estimated weights. The parameter `standRear` makes the base longer.
 - **USB-C:** the wall around the opening is only 1.2 mm thick, because the connector reaches into it.
+- **Not in the model yet:** the lower USB-C breakout. Set `usbZ` to 3.8 (it was 5.8) and import the board again. The 7.5 mm high
+  opening then starts at z of about 0, where the back half ends at this spot. Only a sliver of wall would be left below it, so
+  leave the opening open at the bottom and let the front half close it.
 
 ### Joints
 
@@ -80,11 +85,24 @@ The joints are for looking inside and do not affect the printed parts.
 - Joint limits are fixed numbers and do not follow the parameters.
 - The imported board does not follow `pcbW` and `pcbH` either. After a board change, export it again as described below.
 
+### Flow jack, measured by the user
+
+| Item | Value | Parameter |
+|---|---|---|
+| Length without the contacts | 16 | |
+| Thread | 5.75 in diameter, 4.5 long | `jackThreadL` |
+| Body behind the wall | 7.8 in diameter, 11.5 long | `jackBodyD`, `jackBodyL` |
+| Contacts, straight back from the body | 7 more | |
+| Contacts after bending, with wires | about 3, an estimate | `jackContactL` |
+
+- **Bend the contacts.** Straight, they would reach about 3 mm over the TDS board at the height of its top side. Trim them to about
+  5 mm, bend them up towards the back half, solder the wires and put heat-shrink on each one. Do not bend them towards the USB-C breakout.
+- Print the corner with the jack first and try the bent jack in it.
+
 ### Sizes that are assumptions
 
 | Item | Value | Parameters |
 |---|---|---|
-| Flow jack, small threaded type (PJ-392A style) | M6 thread 4.5 long, body 8 in diameter and 12 long, 6.2 hole | `jackThreadL`, `jackBodyD`, `jackBodyL`, `jackHoleD` |
 | Grommets, slit so that they fit around a cable | 5.5 hole, 7.5 flange, 1.5 panel | `grommetHoleD`, `grommetFlangeD`, `grommetPanelT` |
 | Sensor cables | 4 in diameter | `cableD` |
 | Travel of Key2 and Key3 | 0.3 | `keyTravel` |
@@ -121,7 +139,8 @@ of the board and +z points to the back of the case. All values in mm.
 | Glass, front to back | -5.5 to -4.6 (0.93 thick) |
 | Carrier board | -1.6 to 0 |
 | Gap from glass to board | 3.0. The ribbon length depends on it, so do not change it |
-| USB, TDS and ESP boards | 2.54 to 4.14 |
+| TDS and ESP boards | 2.54 to 4.14 |
+| USB-C breakout board, on 0.5 mm washers | 0.5 to 2.1 |
 | Screw terminals, untrimmed header pins | up to 8.6 |
 | J12 with the level sensor's plug in it | about 8, plus room for the wires to bend, about 13 in total |
 | Battery connector on the ESP board | up to 9.7 |
@@ -138,7 +157,7 @@ of the board and +z points to the back of the case. All values in mm.
 | Active area, **3.5 mm off centre** | -49.9 to 42.9 | -27.8 to 27.8 |
 | Ribbon, 23.5 wide at the glass | up to 59.9 | -11.8 to 11.8 |
 | USB-C breakout board | -62.5 to -50.5 | -12.5 to 9.5 |
-| USB-C connector mouth | about -63.5 | -6 to 3, centre at y -1.5 and z of about 5.8 |
+| USB-C connector mouth | about -63.5 | -6 to 3, centre at y -1.5 and z of about 3.8 |
 | ESP board (EE05) | 2.2 to 54.4 | -12.5 to 12.5 |
 | Key2, tip of the actuator | 46.7 | 13.7, body z 4.1 to 5.9 |
 | Key3, tip of the actuator | 40.9 | 13.7, body z 4.1 to 5.9 |
@@ -182,10 +201,11 @@ of the board and +z points to the back of the case. All values in mm.
 ## Measure before printing the full case
 
 - [ ] Glass: outline, thickness, active area and its offset
-- [ ] USB-C breakout: outline, hole positions, height and overhang of the connector
+- [ ] USB-C breakout: outline, hole positions, height and overhang of the connector, anything on its underside taller than 0.5 mm
 - [ ] TDS board: outline, hole positions, height of the connectors, anything on its underside
 - [ ] ESP board on its header strips: height and position of Key2 and Key3
-- [ ] Jack, grommets, heat-set inserts and screws
+- [x] Flow jack
+- [ ] Housing of the flow plug, grommets, heat-set inserts and screws
 - [ ] Diameter of the three sensor cables, and size of the level and TDS plugs
 - [ ] Travel of Key2 and Key3
 - [ ] Position of the Wi-Fi antenna
@@ -208,8 +228,9 @@ Export the board with its parts as STEP and insert it into Fusion. Run this from
 
 ## Next steps
 
-1. Measure the real parts and put the values into the parameters.
-2. Print the test pieces, then correct the clearances.
-3. Export `aquarium-monitor.f3d`, `aquarium-monitor.step` (printed parts only) and one `.3mf` per printed part to `enclosure/`.
-4. Print the full case.
-5. Design the A02YYUW sensor mount.
+1. Lower the USB-C opening to the new height of the breakout, see [The model](#the-model).
+2. Measure the other real parts and put the values into the parameters.
+3. Print the test pieces, then correct the clearances.
+4. Export `aquarium-monitor.f3d`, `aquarium-monitor.step` (printed parts only) and one `.3mf` per printed part to `enclosure/`.
+5. Print the full case.
+6. Design the A02YYUW sensor mount.

@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "USB-C breakout board, 22 x 12 mm, six 2.54 mm pins, 5.1k CC resistors on board. Hole positions estimated from the listing photo (circles on F.Fab); the holes themselves are slots in the board outline. Origin: board centre.")
+	(descr "USB-C breakout board, 22 x 12 mm, six 2.54 mm pins, 5.1k CC resistors on board. Hole positions estimated from the listing photo (circles on F.Fab); the holes themselves are slots in the board outline. Sits 0.5 mm above the PCB on washers, with bare pins through both boards. Origin: board centre.")
 	(property "Reference" "REF**"
 		(at 0 -7.7 0)
 		(layer "F.SilkS")
@@ -160,24 +160,13 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/aquarium-wiring.3dshapes/USB_C_Breakout_22x12mm.step"
 		(offset
-			(xyz 0 0 2.54)
+			(xyz 0 0 0.5)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
 			(xyz 0 0 0)
-		)
-	)
-	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x06_P2.54mm_Vertical.step"
-		(offset
-			(xyz -6.35 4.9 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 -90)
 		)
 	)
 )
