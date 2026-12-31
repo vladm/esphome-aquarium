@@ -227,7 +227,7 @@ The closed case is 130 x 72 x 23 mm. The [enclosure handover](handover-enclosure
 | EE05 board | 52.2 x 25.0 mm | Seeed KiCad file |
 | EE05 mounting holes | 4 holes, 2.5 mm, spaced 27.1 x 21.0 mm | Seeed KiCad file |
 | TDS signal board | 42 x 32 mm | DFRobot |
-| ePaper glass, ribbon cable extends beyond it | 105.33 x 62.37 mm, about 0.9 mm thick | Good Display GDEQ0426T82, **assumed equivalent; measure the Seeed panel** |
+| ePaper glass, ribbon cable extends beyond it | 105.33 x 62.37 mm, about 0.9 mm thick | Seeed's drawing, same as Good Display GDEQ0426T82. **Measure the real panel** |
 | ePaper active area | 92.8 x 55.68 mm | same, **measure** |
 | Carrier board | 123 x 66 mm, holes 115 x 58 mm apart | KiCad file |
 
@@ -288,7 +288,8 @@ A single-sided board for home CNC milling is laid out and routed in
 It is built in phase 5. It has not been milled or tested.
 
 - 123 x 66 mm with an M3 hole in each corner, 4 mm from both edges. The holes lie 4.8 mm beyond the short sides of the
-  105.33 x 62.37 mm glass, so 8 mm bosses fit beside it. A 27 mm wide notch on the right edge lets the ribbon through.
+  105.33 x 62.37 mm glass, so 8 mm bosses fit beside it. A 28.5 mm wide notch on the right edge lets the ribbon through.
+  It reaches 1.5 mm further towards the top edge, because the wide part of the ribbon is 1.6 mm off centre.
 - Copper on the back only, 2 mm tracks, no vias or wire jumpers. The board's teardrop settings suit these wide tracks, so
   "Set teardrops" can be run again at any time. Only pin 4 of J12 has none: its track is wider than its pad.
 - Some pads were enlarged on the board only. Do not update the footprints from the library, or they shrink again.
@@ -367,4 +368,5 @@ It is built in phase 5. It has not been milled or tested.
 - [Guppy profile, Seriously Fish](https://seriouslyfish.com/species/poecilia-reticulata)
 - [Guppy care sheet, OATA](https://ornamentalfish.org/wp-content/uploads/Guppies-and-mollies-Sept-2022.pdf)
 - [Fluval 206 flow rating](https://www.tropicalfishsite.com/?p=1975)
+- [Seeed 4.26" ePaper drawing](https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image_4.26_22_Monochrome_ePaper_Display.png)
 - [Good Display GDEQ0426T82 datasheet](https://www.laskakit.cz/user/related_files/gdeq0426t82.pdf)

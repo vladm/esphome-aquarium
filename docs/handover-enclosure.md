@@ -25,8 +25,9 @@ The board changed to make room for the cables:
 | Mounting holes, y | ±27 | ±29, still 4 mm from the edges |
 | USB-C breakout, centre y | 0 | -1.5, away from the plungers |
 | USB-C breakout, gap to the board | 2.54 | 0.5, so its connector is about 2 mm lower |
+| Ribbon notch, y | -13.5 to 13.5 | -13.5 to 15. The ribbon is not centred, see [What to watch](#what-to-watch) |
 
-The ESP board, TDS board, terminals, ribbon notch and all x positions have not moved. The origin is still the centre of
+The ESP board, TDS board, terminals and all x positions have not moved. The origin is still the centre of
 both the board and the glass.
 
 ## Where things stand
@@ -156,10 +157,12 @@ of the board and +z points to the back of the case. All values in mm.
 |---|---|---|
 | Carrier board, corner radius 4 | -61.5 to 61.5 | -33 to 33 |
 | Mounting holes, 3.2 mm | ±57.5 | ±29 |
-| Ribbon notch in the board | 56.3 to 61.5 | -13.5 to 13.5 |
+| Ribbon notch in the board | 56.3 to 61.5 | -13.5 to 15 |
 | Glass | -52.7 to 52.7 | -31.2 to 31.2 |
 | Active area, **3.5 mm off centre** | -49.9 to 42.9 | -27.8 to 27.8 |
-| Ribbon, 23.5 wide at the glass | up to 59.9 | -11.8 to 11.8 |
+| Ribbon, 23.5 wide at the glass, **1.6 mm off centre** | up to 59.9 | -10.2 to 13.3 |
+| Ribbon, 12.5 wide at the connector | | -6.2 to 6.3 |
+| Driver chip on the front of the glass, read off the drawing | about 48.8 to 50.8 | about -11 to 12 |
 | USB-C breakout board | -62.5 to -50.5 | -12.5 to 9.5 |
 | USB-C connector mouth | about -63.5 | -6 to 3, centre at y -1.5 and z of about 3.8 |
 | ESP board (EE05) | 2.2 to 54.4 | -12.5 to 12.5 |
@@ -175,6 +178,11 @@ of the board and +z points to the back of the case. All values in mm.
 
 - **The window is not centred.** The active area sits 3.5 mm away from the ribbon side. The ledge can be about 2.8 mm wide
   on the USB side, 9.8 mm on the ribbon side and 3.3 mm on the long sides.
+- **Driver chip under the rim, not in the model yet.** The display's driver chip sits on the front of the glass near the ribbon,
+  covered in silicone. The rim is solid there and could press on it and crack the glass. Cut a recess about 0.5 mm deep into the
+  rim, x 48 to 53, y -13 to 13. The drawing does not give the chip's height: check it on the real panel.
+- **Silicone at the ribbon edge.** It may stick out up to 1 mm past the glass. Keep the ribs and walls clear of it.
+- **Protective film and pull tape.** Remove both before fitting the glass. The tape sticks out past the glass at the ribbon end.
 - **Bosses.** An 8 mm wide boss leaves 0.8 mm to the glass. Do not make the bosses larger.
 - **Long sides.** The board reaches 1.8 mm past the glass there. The long walls must clear the board, and the snap clips must stay
   below it, between the glass and z = -1.6.
@@ -192,7 +200,7 @@ of the board and +z points to the back of the case. All values in mm.
   cables run from the USB side above the TDS board, or along the long edges. Keep them out of the plunger area.
 - **TDS probe plug.** It is inserted from the +y side. Keep the space between the TDS board and the long wall free there, x -40 to -24.
 - **Plungers.** 17.5 mm from the key to the edge of the glass, plus the clip space and the wall. Keep x 37 to 50, y 13 to 33 clear.
-- **Ribbon.** It bulges to x of about 60. Leave space between it and the end wall, and no sharp edges.
+- **Ribbon.** Its wide part sits 1.6 mm towards the plungers, not in the centre as in the model. It bulges to x of about 60. Leave space between it and the end wall, and no sharp edges.
 - **Wi-Fi antenna.** Its position is not recorded and it is not in the model. Find it on the real board and keep metal and cables away from it.
 - **Material and environment.** PETG or ASA. Low vents only, no openings on top except the plungers. Splash-resistant, not waterproof.
 
@@ -204,7 +212,8 @@ of the board and +z points to the back of the case. All values in mm.
 
 ## Measure before printing the full case
 
-- [ ] Glass: outline, thickness, active area and its offset
+- [ ] Glass: outline, thickness, active area and its offset. [Seeed's drawing](https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image_4.26_22_Monochrome_ePaper_Display.png) confirms the values used here
+- [ ] Height of the driver chip above the glass, and how far the silicone sticks out
 - [ ] USB-C breakout: outline, hole positions, height and overhang of the connector, anything on its underside taller than 0.5 mm
 - [ ] TDS board: outline, hole positions, height of the connectors, anything on its underside
 - [ ] ESP board on its header strips: height and position of Key2 and Key3
