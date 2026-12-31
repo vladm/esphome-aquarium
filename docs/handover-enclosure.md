@@ -48,27 +48,28 @@ both the board and the glass.
 ## The model
 
 The Fusion document is called `Enclosure` and is saved in the user's Fusion cloud. The repository has no copy of it yet.
-It is being fitted to the measured flow jack and may be ahead of this file. For values that differ, the model's parameters win, except `usbZ`.
+It includes the measured flow jack and the lowered USB-C breakout. If a value here differs from the model's parameters, the model wins.
 The closed case is 130 x 72 x 23 mm.
 
 | Component | Contents |
 |---|---|
 | `Reference` | Display with ribbon, EE05, flow jack, cables, plugs, screws and the imported carrier board. Not printed |
-| `FrontHalf` | Window, four bosses for inserts, glass ribs, four snap clips, lower halves of the cable openings |
-| `BackHalf` | Counterbored bosses, plunger guide, cable tie posts, bottom vents, USB-C opening, two keyholes, engraved labels |
+| `FrontHalf` | Window, four bosses for inserts, glass ribs, four snap clips, the whole hole for the flow jack, lower halves of the three cable openings |
+| `BackHalf` | Counterbored bosses, plunger guide, cable tie posts, bottom vents, USB-C opening, upper halves of the cable openings, two keyholes, engraved labels |
 | `PlungerKey2`, `PlungerKey3` | One plunger each. Lay them into the back half before closing the case |
 | `Stand` | Desk stand, 68 mm wide, screen leans back 15 degrees. Its round hooks go into the keyholes of the back half |
 
-- **Openings on the USB side**, from top to bottom: TDS, flow jack, USB-C, level, temperature. All lie in the seam between the
-  halves at z = 4.5, except USB-C, which is in the back half. Inside, the level cable crosses above the TDS board to J12 on the +y edge.
+- **Openings on the USB side**, from top to bottom: TDS, flow jack, USB-C, level, temperature. The three cable openings lie in
+  the seam between the halves at z = 4.5. The jack is at the same height, but its hole is completely in the front half: a tab of the
+  front wall reaches up into a notch in the back half. Inside, the level cable crosses above the TDS board to J12 on the +y edge.
 - **Screws:** M3 x 8 from the back. They end 2.5 mm before the front face. A 0.3 mm skin under each screw head lets the
   back print without support: push the screw through it the first time.
 - **Stand:** print it on its side, with support under the upper hook. A push of about 1.4 N at the centre of the screen tips
   it back, calculated from estimated weights. The parameter `standRear` makes the base longer.
-- **USB-C:** the wall around the opening is only 1.2 mm thick, because the connector reaches into it.
-- **Not in the model yet:** the lower USB-C breakout. Set `usbZ` to 3.8 (it was 5.8) and import the board again. The 7.5 mm high
-  opening then starts at z of about 0, where the back half ends at this spot. Only a sliver of wall would be left below it, so
-  leave the opening open at the bottom and let the front half close it.
+- **USB-C:** the opening is a slot in the back half, 13 mm wide and up to z 7.55. It is open at the bottom, and the edge of the front
+  half closes it. The front half has no lip between the jack and the level cable, to leave room for the breakout. The height of the
+  opening follows `usbGap`, the 0.5 mm between the breakout and the carrier board.
+- **Thin spots:** about 1 mm of wall on each side of the jack's hole, and a strip 1.2 mm wide in the back half between that tab's notch and the USB-C opening.
 
 ### Joints
 
@@ -76,7 +77,7 @@ The joints are for looking inside and do not affect the printed parts.
 
 | Joint | Moves | Range |
 |---|---|---|
-| `SlideBoard` | Board, display with ribbon, EE05, jack, cables, away from the front half | 0 to 60 mm |
+| `SlideBoard` | Board, display with ribbon, EE05, cables, away from the front half. The jack stays in the front half | 0 to 60 mm |
 | `SlideBack` | Back half and plungers, away from the board | 0 to 60 mm |
 | `SlideStand` | Stand, away from the back half | 0 to 60 mm |
 | `PressKey2`, `PressKey3` | One plunger. It touches the key at -0.3 mm | -0.6 to 0.3 mm |
@@ -90,13 +91,16 @@ The joints are for looking inside and do not affect the printed parts.
 | Item | Value | Parameter |
 |---|---|---|
 | Length without the contacts | 16 | |
-| Thread | 5.75 in diameter, 4.5 long | `jackThreadL` |
+| Thread | 5.75 in diameter, 4.5 long | `jackThreadD`, `jackThreadL` |
 | Body behind the wall | 7.8 in diameter, 11.5 long | `jackBodyD`, `jackBodyL` |
 | Contacts, straight back from the body | 7 more | |
 | Contacts after bending, with wires | about 3, an estimate | `jackContactL` |
 
 - **Bend the contacts.** Straight, they would reach about 3 mm over the TDS board at the height of its top side. Trim them to about
   5 mm, bend them up towards the back half, solder the wires and put heat-shrink on each one. Do not bend them towards the USB-C breakout.
+- **Fit the jack after the board and before the back half.** Hold it tilted by about 15 degrees, push the thread through the hole from the inside, then
+  lower the body beside the TDS board. In the model this works without touching anything.
+- **Keep the hole at 6.5 mm** (`jackHoleD`). The jack cannot be tilted in through a hole close to the thread's own diameter.
 - Print the corner with the jack first and try the bent jack in it.
 
 ### Sizes that are assumptions
@@ -177,9 +181,9 @@ of the board and +z points to the back of the case. All values in mm.
 - **Inserts.** With a 2 mm front wall, only about 6 mm lie between the outer face and the board. Use 3 mm long inserts, and choose
   the screw length so that the tip cannot push through the front.
 - **Snap clips.** So short that they barely flex: cut relief slots beside them. Keep them off the ribbon side.
-- **USB side wall.** Recess the inside for the 22 mm wide breakout, which sticks out 1 mm past the board. The connector
-  reaches 2 mm past the board, so keep the wall thin around it and leave room for the plug's housing.
-- **Side wall.** The jack and the three cable openings fill the space between the breakout and the bosses. Larger grommets or a larger jack
+- **USB side wall.** The 22 mm wide breakout sticks out 1 mm past the board, up to the inner face of the wall. A 0.4 mm deep
+  recess in the wall gives it clearance. The connector reaches 2 mm past the board, so 1 mm into the opening. The opening leaves room for the plug's housing.
+- **Room beside the USB-C.** The jack and the three cable openings fill the space between the breakout and the bosses. Larger grommets or a larger jack
   do not fit beside each other at z = 4.5.
 - **Cable openings.** The level and TDS cables end in plugs, and the level plug is about 10 x 5 mm. Notches in the seam between the two
   halves let the cables be laid in with the plugs on. Closed holes would have to be large enough for the plugs. Add a rubber
@@ -195,7 +199,7 @@ of the board and +z points to the back of the case. All values in mm.
 ## Decisions
 
 1. **Plungers on the top edge.** The firmware does not need a rotated display.
-2. **Flow jack:** small type with a threaded barrel. Notches in the seam with grommets for the other three cables.
+2. **Flow jack:** small type with a threaded barrel, in a hole that is completely in the front half. Notches in the seam with grommets for the other three cables.
 3. **Desk stand and wall mount.** Both use the same two keyholes, 60 mm apart. Wall screws: head up to 8 mm wide and 3 mm high.
 
 ## Measure before printing the full case
@@ -210,7 +214,7 @@ of the board and +z points to the back of the case. All values in mm.
 - [ ] Travel of Key2 and Key3
 - [ ] Position of the Wi-Fi antenna
 
-Print a small test piece first: the window corner with a clip and a boss, and the plunger area. The strength of the clips and of
+Print small test pieces first: the corner with the jack and the USB-C opening, the window corner with a clip and a boss, and the plunger area. The strength of the clips and of
 the stand's hooks is untested.
 
 ## 3D reference for Fusion
@@ -228,9 +232,9 @@ Export the board with its parts as STEP and insert it into Fusion. Run this from
 
 ## Next steps
 
-1. Lower the USB-C opening to the new height of the breakout, see [The model](#the-model).
+1. Print the corner with the jack and the USB-C opening, and try the real jack, breakout and plugs in it.
 2. Measure the other real parts and put the values into the parameters.
-3. Print the test pieces, then correct the clearances.
+3. Print the other test pieces, then correct the clearances.
 4. Export `aquarium-monitor.f3d`, `aquarium-monitor.step` (printed parts only) and one `.3mf` per printed part to `enclosure/`.
 5. Print the full case.
 6. Design the A02YYUW sensor mount.

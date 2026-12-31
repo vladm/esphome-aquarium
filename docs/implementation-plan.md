@@ -3,7 +3,8 @@
 Status, 2026-12-31: phase 1 and 2 firmware is written and compiles. The carrier board is laid out,
 but not milled. The enclosure is modelled in Fusion, but not exported or printed. Nothing has been tested on hardware yet.
 Of the real parts, only the flow jack is measured.
-Next: fit the enclosure to the lowered USB-C breakout, measure the other parts and print test pieces, see the [enclosure handover](handover-enclosure.md). The bench test, part 2b of the
+The enclosure is fitted to that jack and to the lowered USB-C breakout.
+Next: print the corner with both as a test, and measure the other parts, see the [enclosure handover](handover-enclosure.md). The bench test, part 2b of the
 [phase 2 handover](handover-phase-2.md), starts when hardware arrives.
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
@@ -250,7 +251,9 @@ Requirements:
 - Two keyholes in the back take wall screws or the hooks of the desk stand.
 - The ribbon bends through the notch in the PCB's edge and reaches about 7 mm beyond the glass. Keep the case wall clear of it.
 - The USB-C breakout sticks out 1 mm past the PCB and its connector about 2 mm. Recess the inside of the side wall for
-  the 22 mm wide breakout, and shape the opening so that a plug's housing fits.
+  the 22 mm wide breakout, and shape the opening so that a plug's housing fits. The opening is in the back half, open at
+  the bottom, and the front half closes it.
+- The hole for the flow sensor's jack is completely in the front half. The jack goes in after the PCB and before the back half.
 - Low vents only. Splash-resistant, not waterproof.
 - Keep the Wi-Fi antenna away from metal and cables.
 - A separate clip-on mount holds the A02YYUW about 10 cm above the water.
