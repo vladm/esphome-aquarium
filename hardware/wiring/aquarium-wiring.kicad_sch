@@ -2684,7 +2684,7 @@
 		)
 		(uuid "de90c908-0cb8-57e4-bc7a-8457e1012a43")
 	)
-	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nLevel sensor: its PH2.0 plug goes straight into J12. RX stays unconnected.\nC2 and C3 go close to the sensor connectors. C3 has polarity.\n\nJ1 powers the finished device. It shares the 5V line with the EE05's own USB-C:\nnever connect both at the same time.\nFlow sensor jack, 3.5 mm: tip = supply, ring = signal, sleeve = GND."
+	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nLevel sensor: its PH2.0 plug goes straight into J12. RX stays unconnected.\nC2 and C3 go close to the sensor connectors. C3 has polarity.\n\nJ1 powers the finished device, but J4 pin 7 is an output: the EE05 blocks 5V fed into it.\nSOLDER A WIRE ON THE EE05 from J4 pin 7 to the 5V pad of the XIAO module, 3 mm away.\nNever connect J1 and the EE05's own USB-C at the same time.\nFlow sensor jack, 3.5 mm: tip = supply, ring = signal, sleeve = GND."
 		(exclude_from_sim no)
 		(at 17 152 0)
 		(effects

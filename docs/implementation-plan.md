@@ -73,7 +73,9 @@ Taken from the netlist in Seeed's EE05 V1.11 KiCad files.
 | 2, 3, 8 | Key1, Key2, Key3 (pull-ups on board) | - |
 | 6, 11 | Spare. 5 and 6 could become I2C for an external ADC | J2-2, J4-2 |
 
-Header power: J4-5 = switched 3.3 V, J4-6 = GND, J4-7 = 5 V from USB.
+Header power: J4-5 = switched 3.3 V, J4-6 = GND, J4-7 = 5 V from USB. **J4-7 is an output:** a one-way switch on the EE05 (U5,
+TPS22916CN) feeds it from the EE05's own USB-C and blocks current the other way. 5 V fed into J4-7 does not power the ESP32
+unless the wire bridge described under [Carrier board prototype](#carrier-board-prototype) is fitted.
 
 ### Sensor wiring
 
@@ -272,8 +274,8 @@ Each phase ends with a check that must pass before the next one starts.
    *Done when:* results are recorded in `docs/calibration.md`.
 4. **Display and alerts.** Full layout, graphs, thresholds, maintenance mode.
    *Done when:* every alert has been triggered on purpose, including with Wi-Fi off.
-5. **Carrier board and flow plumbing.** Mill, solder, fit connectors, install the flow sensor.
-   *Done when:* the flow joint passes the 24 h leak test and all readings match phase 3.
+5. **Carrier board and flow plumbing.** Mill, solder, fit the 5 V wire bridge and connectors, install the flow sensor.
+   *Done when:* the ESP32 starts with only J1 plugged in, the flow joint passes the 24 h leak test and all readings match phase 3.
 6. **Enclosure.** Modelled early, from datasheets. Measure the real parts, correct the model, print a small test piece for the
    window and buttons, then print the full case and the level sensor mount.
    *Done when:* everything fits, buttons work, and the level reading is stable in its mount.
@@ -297,8 +299,12 @@ It is built in phase 5. It has not been milled or tested.
   The gap to the screen is about 3 mm: trim all leads and use low-profile M3 screws.
 - Seen from the component side, USB-C (J1) is at the left edge and the ribbon at the right.
   From the front of the device this is reversed.
-- J1 powers the finished device; the EE05's own USB-C is inside the case. **Both feed the same 5 V line, so never
-  connect both at the same time.** J1 carries power only.
+- J1 powers the finished device; the EE05's own USB-C is inside the case. J1 carries power only.
+- **The EE05 needs a wire bridge, or the finished device does not start.** Without it, 5 V from J1 reaches only the flow sensor
+  circuit. Solder a short insulated wire on the EE05's component side from J4-7 to the 5V pad of the XIAO module, about 3 mm away.
+  With all USB unplugged, check with a multimeter that the bridge connects J4-7 to that pad and is not shorted to GND: the XIAO's
+  GND pad is right beside its 5V pad.
+- **Never connect both USB-C ports at the same time,** with or without the bridge: their 5 V lines are joined.
 - There are about 16 mm between the EE05's own USB-C and the TDS signal board: enough for a short or right-angle plug.
   With a longer plug, flash before fitting the TDS board.
 - The TDS signal board (MOD1) stands on four 2.5 mm M3 spacers, level with the EE05, with nothing under it. Its signal connector points at the
@@ -344,7 +350,8 @@ It is built in phase 5. It has not been milled or tested.
   pins, the display model and `power_supply` passes `esphome config`.
 - **Compiles:** the phase 1 and 2 firmware, on ESPHome 2026.12.3 (about 12% of an app slot).
 - **Checked in a simulated render:** the test page fits, and shows `--` for missing readings.
-- **Not verified:** nothing has been run on hardware. Flow sensor output type,
+- **Checked in Seeed's files and TI's datasheet:** J4-7 cannot power the EE05 without the wire bridge.
+- **Not verified:** nothing has been run on hardware. Powering the EE05 through the wire bridge, flow sensor output type,
   panel behaviour on the EE05 and ultrasonic placement need the tests above.
 
 ## 8. To measure or confirm
@@ -359,6 +366,7 @@ It is built in phase 5. It has not been milled or tested.
 ## Sources
 
 - [EE05 wiki, schematic and KiCad files](https://wiki.seeedstudio.com/epaper_ee05/)
+- [TI TPS22916 datasheet, reverse current blocking](https://www.ti.com/lit/ds/symlink/tps22916.pdf)
 - [Seeed 4.26" ePaper](https://www.seeedstudio.com/4-26-Monochrome-SPI-ePaper-Display-p-6398.html)
 - [ESPHome ePaper SPI](https://esphome.io/components/display/epaper_spi/)
 - [Forum: this panel working in ESPHome](https://community.home-assistant.io/t/epaper-driver-board-and-4-26-monochrome-display-and-xiao-esp32-s3/979099)
