@@ -35,12 +35,14 @@ enclosure designed in Fusion 360.
 | DS18B20, waterproof | chosen | Use a stainless probe with an intact seal; replace it if it rusts |
 | DFRobot A02YYUW | chosen | 3-450 cm, 60 degree sensing angle |
 | 3/4" plastic Hall flow sensor, 1-60 L/min | bought | 5-24 V supply, F(Hz) = 5.5 x L/min, so 330 pulses per litre |
-| 2 plastic adapters, G3/4 to hose barb, plus hose clamps | **to buy** | **Measure the hose bore first:** sellers list Fluval 206 hose as both 14.5 mm and 16 mm. **Not brass.** Check the thread gender on the sensor |
+| 2 plastic adapters, G3/4 to hose barb | bought | **Check the fit before phase 5:** sellers list Fluval 206 hose as both 14.5 mm and 16 mm. **Not brass.** Check the thread gender on the sensor |
+| Hose clamps | to buy | |
 | Short length of smooth hose | **may be needed** | The Fluval hose is ribbed, and a clamp may not seal on ribs. Test the joint before relying on it |
-| Resistors: 2x 4.7k, 1x 10k, 1x 20k | to buy | |
-| Capacitors: 1x 10 nF, 1x 100 nF, 1x 10 uF | to buy | Flow filter and supply decoupling |
-| Perfboard, 2x 7-pin 2.54 mm headers, keyed connectors, cable glands, M2 screws | to buy | |
-| Filament, PETG or ASA | to buy | Handles warmth and humidity better than PLA |
+| Resistors: 2x 4.7k, 1x 10k, 1x 20k | bought | |
+| Capacitors: 1x 10 nF, 1x 100 nF, 1x 10 uF | bought | Flow filter and supply decoupling |
+| Perfboard, 2x 7-pin 2.54 mm headers, keyed connectors | bought | |
+| Cable glands, M2 screws | to buy | |
+| Filament, PETG or ASA | bought | Handles warmth and humidity better than PLA |
 
 ### Pin map
 
@@ -246,7 +248,17 @@ Each phase ends with a check that must pass before the next one starts.
    *Done when:* a stopped filter sends a phone notification.
 8. **One-week soak test** on the tank. Review false alerts and tune the thresholds.
 
-A carrier PCB stays optional after phase 8, for looks rather than function.
+### Carrier board prototype
+
+A single-sided board for home CNC milling is laid out and routed in
+[`hardware/wiring/aquarium-wiring.kicad_pcb`](../hardware/wiring/aquarium-wiring.kicad_pcb).
+It could replace the perfboard in phase 5. It has not been milled or tested.
+
+- 64 x 63 mm, copper on the back only, 2 mm tracks (1.5 mm on the 3V3 rail at the top edge), no vias or wire jumpers.
+- The EE05 plugs into two 7-pin sockets. **The rows are 22.30 mm apart (Seeed KiCad file),
+  which is not a multiple of 2.54 mm, so the EE05 does not fit perfboard directly.**
+- J13 (TDS) is rotated 180 degrees compared with the other connectors. Check pin 1 when making the cable.
+- JP1 still stays open until TP1 is measured, as in the bench test.
 
 ## 6. Risks
 
@@ -270,7 +282,7 @@ A carrier PCB stays optional after phase 8, for looks rather than function.
 
 ## 8. To measure or confirm
 
-1. Inner diameter of the Fluval hose, and the thread gender on the flow sensor, before buying adapters.
+1. Inner diameter of the Fluval hose, and the thread gender on the flow sensor. Check that the adapters fit both.
 2. Outline and active area of the actual ePaper panel, before modelling the case.
 3. Normal TDS of the tank and normal filter flow, during calibration.
 

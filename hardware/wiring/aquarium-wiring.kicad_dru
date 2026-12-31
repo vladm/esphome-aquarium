@@ -1,0 +1,5 @@
+(version 1)
+
+(rule "edge"
+  (constraint edge_clearance (min 1mm))
+  (condition "(A.NetName == '+3V3' || A.NetName == '+5V' || A.NetName == 'FLOW_PULSE' || A.NetName == 'LEVEL_RX' || A.NetName == 'Net-(J14-SIGNAL)' || A.NetName == 'Net-(JP1-B)' || A.NetName == 'TDS_ADC' || A.NetName == 'TEMP_DATA' || A.NetName == 'unconnected-(J12-RX-Pad3)' || A.NetName == 'unconnected-(U1-GPIO11-PadJ4.2)' || A.NetName == 'unconnected-(U1-GPIO38-PadJ2.4)' || A.NetName == 'unconnected-(U1-GPIO39-PadJ2.5)' || A.NetName == 'unconnected-(U1-GPIO41-PadJ2.7)' || A.NetName == 'unconnected-(U1-GPIO42-PadJ4.1)' || A.NetName == 'unconnected-(U1-GPIO43-PadJ2.3)' || A.NetName == 'unconnected-(U1-GPIO6-PadJ2.2)')"))

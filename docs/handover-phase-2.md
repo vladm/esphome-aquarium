@@ -170,7 +170,7 @@ With no water moving, 0 L/min is the correct flow reading.
 
 ## Before phase 3
 
-- Measure the Fluval hose bore and check the flow sensor's thread before buying adapters.
+- Measure the Fluval hose bore and check the flow sensor's thread. Check that the adapters fit both.
 - Have ready: a thermometer, a TDS meter or 707 ppm standard solution (DFRobot's
   recommendation), a measuring jug or bucket, a timer and a ruler.
 

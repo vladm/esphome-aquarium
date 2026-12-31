@@ -1,775 +1,5352 @@
-(kicad_sch (version 20230121) (generator eeschema)
-(uuid 7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9)
-(paper "A4")
-(title_block (title "Aquarium monitor: sensor wiring") (date "2026-12-30") (rev "0.1") (comment 1 "Bench test and perfboard. Not yet tested on hardware"))
-(lib_symbols
-(symbol "Device:R" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes)
-    (property "Reference" "R" (at 2.032 0 90)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Value" "R" (at 0 0 90)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "" (at -1.778 0 90)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "~" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "R res resistor" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "Resistor" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_fp_filters" "R_*" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "R_0_1"
-      (rectangle (start -1.016 -2.54) (end 1.016 2.54)
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "R_1_1"
-      (pin passive line (at 0 3.81 270) (length 1.27)
-        (name "~" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin passive line (at 0 -3.81 90) (length 1.27)
-        (name "~" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "Device:C" (pin_numbers hide) (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
-    (property "Reference" "C" (at 0.635 2.54 0)
-      (effects (font (size 1.27 1.27)) (justify left))
-    )
-    (property "Value" "C" (at 0.635 -2.54 0)
-      (effects (font (size 1.27 1.27)) (justify left))
-    )
-    (property "Footprint" "" (at 0.9652 -3.81 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "~" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "cap capacitor" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "Unpolarized capacitor" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_fp_filters" "C_*" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "C_0_1"
-      (polyline
-        (pts
-          (xy -2.032 -0.762)
-          (xy 2.032 -0.762)
-        )
-        (stroke (width 0.508) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -2.032 0.762)
-          (xy 2.032 0.762)
-        )
-        (stroke (width 0.508) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "C_1_1"
-      (pin passive line (at 0 3.81 270) (length 2.794)
-        (name "~" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin passive line (at 0 -3.81 90) (length 2.794)
-        (name "~" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "Device:C_Polarized" (pin_numbers hide) (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
-    (property "Reference" "C" (at 0.635 2.54 0)
-      (effects (font (size 1.27 1.27)) (justify left))
-    )
-    (property "Value" "C_Polarized" (at 0.635 -2.54 0)
-      (effects (font (size 1.27 1.27)) (justify left))
-    )
-    (property "Footprint" "" (at 0.9652 -3.81 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "~" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "cap capacitor" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "Polarized capacitor" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_fp_filters" "CP_*" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "C_Polarized_0_1"
-      (rectangle (start -2.286 0.508) (end 2.286 1.016)
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 2.286)
-          (xy -0.762 2.286)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 2.794)
-          (xy -1.27 1.778)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (rectangle (start 2.286 -0.508) (end -2.286 -1.016)
-        (stroke (width 0) (type default))
-        (fill (type outline))
-      )
-    )
-    (symbol "C_Polarized_1_1"
-      (pin passive line (at 0 3.81 270) (length 2.794)
-        (name "~" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin passive line (at 0 -3.81 90) (length 2.794)
-        (name "~" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "power:+3V3" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -3.81 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Value" "+3V3" (at 0 3.556 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "global power" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "Power symbol creates a global label with name \"+3V3\"" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "+3V3_0_1"
-      (polyline
-        (pts
-          (xy -0.762 1.27)
-          (xy 0 2.54)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 0 0)
-          (xy 0 2.54)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 0 2.54)
-          (xy 0.762 1.27)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "+3V3_1_1"
-      (pin power_in line (at 0 0 90) (length 0) hide
-        (name "+3V3" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "power:+5V" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -3.81 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Value" "+5V" (at 0 3.556 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "global power" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "Power symbol creates a global label with name \"+5V\"" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "+5V_0_1"
-      (polyline
-        (pts
-          (xy -0.762 1.27)
-          (xy 0 2.54)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 0 0)
-          (xy 0 2.54)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 0 2.54)
-          (xy 0.762 1.27)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "+5V_1_1"
-      (pin power_in line (at 0 0 90) (length 0) hide
-        (name "+5V" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "power:GND" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -6.35 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Value" "GND" (at 0 -3.81 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "global power" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "GND_0_1"
-      (polyline
-        (pts
-          (xy 0 0)
-          (xy 0 -1.27)
-          (xy 1.27 -1.27)
-          (xy 0 -2.54)
-          (xy -1.27 -1.27)
-          (xy 0 -1.27)
-        )
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "GND_1_1"
-      (pin power_in line (at 0 0 270) (length 0) hide
-        (name "GND" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "Connector:TestPoint" (pin_numbers hide) (pin_names (offset 0.762) hide) (in_bom yes) (on_board yes)
-    (property "Reference" "TP" (at 0 6.858 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Value" "TestPoint" (at 0 5.08 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "" (at 5.08 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "~" (at 5.08 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "test point tp" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "test point" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_fp_filters" "Pin* Test*" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "TestPoint_0_1"
-      (circle (center 0 3.302) (radius 0.762)
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "TestPoint_1_1"
-      (pin passive line (at 0 0 90) (length 2.54)
-        (name "1" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "Jumper:Jumper_2_Open" (pin_names (offset 0) hide) (in_bom yes) (on_board yes)
-    (property "Reference" "JP" (at 0 2.794 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Value" "Jumper_2_Open" (at 0 -2.286 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "~" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_keywords" "Jumper SPST" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_description" "Jumper, 2-pole, open" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (symbol "Jumper_2_Open_0_0"
-      (circle (center -2.032 0) (radius 0.508)
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-      (circle (center 2.032 0) (radius 0.508)
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "Jumper_2_Open_0_1"
-      (arc (start 1.524 1.27) (mid 0 1.778) (end -1.524 1.27)
-        (stroke (width 0) (type default))
-        (fill (type none))
-      )
-    )
-    (symbol "Jumper_2_Open_1_1"
-      (pin passive line (at -5.08 0 0) (length 2.54)
-        (name "A" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin passive line (at 5.08 0 180) (length 2.54)
-        (name "B" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
-    )
-  )
-(symbol "aquarium-wiring:EE05_Header" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
- (property "Reference" "U" (at -25.4 21.59 0) (effects (font (size 1.27 1.27))))
- (property "Value" "EE05_Header" (at -25.4 -21.59 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at -25.4 21.59 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at -25.4 21.59 0) (effects (font (size 1.27 1.27)) hide))
- (property "ki_description" "Seeed XIAO ePaper display board EE05, the two 7-pin headers" (at -25.4 21.59 0) (effects (font (size 1.27 1.27)) hide))
- (symbol "EE05_Header_0_1" (rectangle (start -25.4 19.05) (end 25.4 -19.05) (stroke (width 0.254) (type default)) (fill (type background))))
- (symbol "EE05_Header_1_1"
-  (pin bidirectional line (at -30.48 15.24 0) (length 5.08) (name "GPIO5" (effects (font (size 1.27 1.27)))) (number "J2.1" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at -30.48 10.16 0) (length 5.08) (name "GPIO6" (effects (font (size 1.27 1.27)))) (number "J2.2" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at -30.48 5.08 0) (length 5.08) (name "GPIO43" (effects (font (size 1.27 1.27)))) (number "J2.3" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at -30.48 0.0 0) (length 5.08) (name "GPIO38" (effects (font (size 1.27 1.27)))) (number "J2.4" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at -30.48 -5.08 0) (length 5.08) (name "GPIO39" (effects (font (size 1.27 1.27)))) (number "J2.5" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at -30.48 -10.159999999999998 0) (length 5.08) (name "GPIO40" (effects (font (size 1.27 1.27)))) (number "J2.6" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at -30.48 -15.24 0) (length 5.08) (name "GPIO41" (effects (font (size 1.27 1.27)))) (number "J2.7" (effects (font (size 1.27 1.27)))))
-  (pin power_out line (at 30.48 15.24 180) (length 5.08) (name "5V" (effects (font (size 1.27 1.27)))) (number "J4.7" (effects (font (size 1.27 1.27)))))
-  (pin power_out line (at 30.48 10.16 180) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "J4.6" (effects (font (size 1.27 1.27)))))
-  (pin power_out line (at 30.48 5.08 180) (length 5.08) (name "3V3" (effects (font (size 1.27 1.27)))) (number "J4.5" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at 30.48 0.0 180) (length 5.08) (name "GPIO13" (effects (font (size 1.27 1.27)))) (number "J4.4" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at 30.48 -5.08 180) (length 5.08) (name "GPIO12" (effects (font (size 1.27 1.27)))) (number "J4.3" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at 30.48 -10.159999999999998 180) (length 5.08) (name "GPIO11" (effects (font (size 1.27 1.27)))) (number "J4.2" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at 30.48 -15.24 180) (length 5.08) (name "GPIO42" (effects (font (size 1.27 1.27)))) (number "J4.1" (effects (font (size 1.27 1.27)))))
- ))
-(symbol "aquarium-wiring:DS18B20" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
- (property "Reference" "J" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
- (property "Value" "DS18B20" (at 0 -16.51 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "ki_description" "Waterproof temperature probe" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (symbol "DS18B20_0_1" (rectangle (start 0 3.81) (end 33.02 -13.97) (stroke (width 0.254) (type default)) (fill (type background))))
- (symbol "DS18B20_1_1"
-  (pin power_in line (at -5.08 -0.0 0) (length 5.08) (name "VDD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-  (pin power_in line (at -5.08 -5.08 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-  (pin bidirectional line (at -5.08 -10.16 0) (length 5.08) (name "DATA" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
- ))
-(symbol "aquarium-wiring:A02YYUW" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
- (property "Reference" "J" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
- (property "Value" "A02YYUW" (at 0 -21.59 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "ki_description" "DFRobot ultrasonic level sensor SEN0311" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (symbol "A02YYUW_0_1" (rectangle (start 0 3.81) (end 33.02 -19.05) (stroke (width 0.254) (type default)) (fill (type background))))
- (symbol "A02YYUW_1_1"
-  (pin power_in line (at -5.08 -0.0 0) (length 5.08) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-  (pin power_in line (at -5.08 -5.08 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-  (pin input line (at -5.08 -10.16 0) (length 5.08) (name "RX" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-  (pin output line (at -5.08 -15.24 0) (length 5.08) (name "TX" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
- ))
-(symbol "aquarium-wiring:TDS_Board" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
- (property "Reference" "J" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
- (property "Value" "TDS_Board" (at 0 -16.51 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "ki_description" "DFRobot TDS signal board SEN0244" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (symbol "TDS_Board_0_1" (rectangle (start 0 3.81) (end 33.02 -13.97) (stroke (width 0.254) (type default)) (fill (type background))))
- (symbol "TDS_Board_1_1"
-  (pin power_in line (at -5.08 -0.0 0) (length 5.08) (name "-" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-  (pin power_in line (at -5.08 -5.08 0) (length 5.08) (name "+" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-  (pin output line (at -5.08 -10.16 0) (length 5.08) (name "A" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
- ))
-(symbol "aquarium-wiring:Flow_Sensor" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
- (property "Reference" "J" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
- (property "Value" "Flow_Sensor" (at 0 -16.51 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (property "ki_description" "Plastic 3/4 inch Hall flow sensor, 1-60 L/min" (at 0 6.35 0) (effects (font (size 1.27 1.27)) hide))
- (symbol "Flow_Sensor_0_1" (rectangle (start 0 3.81) (end 33.02 -13.97) (stroke (width 0.254) (type default)) (fill (type background))))
- (symbol "Flow_Sensor_1_1"
-  (pin power_in line (at -5.08 -0.0 0) (length 5.08) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-  (pin power_in line (at -5.08 -5.08 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-  (pin passive line (at -5.08 -10.16 0) (length 5.08) (name "SIGNAL" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
- ))
-)
-(rectangle (start 14 14) (end 138 96) (stroke (width 0.2) (type dash)) (fill (type none)) (uuid 7b8927a9-7bf4-58ad-92b6-85d1f7afb407))
-(text "EE05 BOARD HEADERS (component side up, USB-C at the top)" (at 15.5 15.5 0) (effects (font (size 1.9 1.9) bold) (justify left top)) (uuid 93a7bb96-b1de-5f9e-b9db-3b5061f8e67d))
-(symbol (lib_id "aquarium-wiring:EE05_Header") (at 76.2 43.18 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid e6cc3209-06e2-5753-86aa-79ddbda61bad)
- (property "Reference" "U1" (at 50.8 22.86 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "Seeed EE05" (at 60.96 22.86 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "" (at 76.2 43.18 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 76.2 43.18 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "J2.1" (uuid c5ea3b43-e0e1-518a-9a71-f5beaa062045))
- (pin "J2.2" (uuid 20c126b5-d682-5192-9e9e-a574a5d41929))
- (pin "J2.3" (uuid 3fb9024b-9386-5a59-9f4d-1aab25081bf8))
- (pin "J2.4" (uuid 9e88e1c1-b394-57b5-b97f-ea9f5a10cabc))
- (pin "J2.5" (uuid 856cb18c-b6e1-5f54-a4b6-7429cb825359))
- (pin "J2.6" (uuid c108041e-2b1e-58f1-b1c5-4fea69942b2d))
- (pin "J2.7" (uuid 007b469b-0df6-5bd0-a8e1-01d5cc7cbcd1))
- (pin "J4.7" (uuid 1134cf8c-80b2-543b-b455-c31498fe5039))
- (pin "J4.6" (uuid c150ca2a-894e-5035-ae81-1925d10aa901))
- (pin "J4.5" (uuid a2710541-623f-59a5-adbe-2b3cec628ecc))
- (pin "J4.4" (uuid c8f181d4-4685-563f-918c-854173816fea))
- (pin "J4.3" (uuid 42b697f3-4338-5d1a-aad8-f9b9c8e6308a))
- (pin "J4.2" (uuid 834ecfb2-9ca2-5983-a54a-f0aae2c38f75))
- (pin "J4.1" (uuid 3f45237e-9885-550b-8fbc-6c086053941f))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "U1") (unit 1)))))
-(global_label "TDS_ADC" (shape bidirectional) (at 45.72 27.94 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 4cce279f-d5e6-59d9-8078-e49061177e5b))
-(global_label "TEMP_DATA" (shape bidirectional) (at 45.72 53.34 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid f3ef1ed2-ef67-5acf-a5f4-fe4e7b138544))
-(no_connect (at 45.72 33.02) (uuid b2f0423d-39dd-5757-b7e6-d82631784806))
-(no_connect (at 45.72 38.1) (uuid f7f86ca3-169f-5c0a-b880-d07356c4f113))
-(no_connect (at 45.72 43.18) (uuid 43e0cbe0-35d9-5b60-b08e-81478e54917b))
-(no_connect (at 45.72 48.26) (uuid ff45ba8c-a107-5968-b5c9-a51723826f5a))
-(no_connect (at 45.72 58.42) (uuid bf1e41a6-1c6d-5bdc-a467-06750b6323b7))
-(symbol (lib_id "power:+5V") (at 106.68 27.94 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 06275015-02fe-59d5-b048-b007cc3d05b0)
- (property "Reference" "#PWR01" (at 106.68 27.94 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Value" "+5V" (at 110.28 27.94 90) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "" (at 106.68 27.94 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 106.68 27.94 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid ddf3fb53-5cfb-5920-8c46-c5ee954e0019))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR01") (unit 1)))))
-(symbol (lib_id "power:GND") (at 106.68 33.02 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 51809da3-34bc-5509-b3b8-810be6a5a88d)
- (property "Reference" "#PWR02" (at 106.68 33.02 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Value" "GND" (at 110.28 33.02 90) (effects (font (size 1.27 1.27)) (justify right)))
- (property "Footprint" "" (at 106.68 33.02 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Datasheet" "~" (at 106.68 33.02 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (pin "1" (uuid eff89546-d6a5-51ca-9b8c-16354337bd32))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR02") (unit 1)))))
-(symbol (lib_id "power:+3V3") (at 106.68 38.1 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 1db0c1d8-e831-560a-b517-db4024fb6db3)
- (property "Reference" "#PWR03" (at 106.68 38.1 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Value" "+3V3" (at 110.28 38.1 90) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "" (at 106.68 38.1 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 106.68 38.1 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 52373c53-e4aa-5bad-8030-fe13cd574a6e))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR03") (unit 1)))))
-(global_label "FLOW_PULSE" (shape bidirectional) (at 106.68 43.18 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid 300f2fa0-8ff3-5cb1-8a36-b4fdb3c80f4f))
-(global_label "LEVEL_RX" (shape bidirectional) (at 106.68 48.26 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid 61446e7f-0f57-598a-bbda-87e4208650dd))
-(no_connect (at 106.68 53.34) (uuid 2a96d0d8-70f5-50da-8571-60b30e7e99ec))
-(no_connect (at 106.68 58.42) (uuid f0eb08a0-9cbb-5176-82d0-b51b967bbb6d))
-(symbol (lib_id "power:+3V3") (at 50.8 78.74 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 49fae1f6-5688-5f93-8eae-c7eec6ed25e2)
- (property "Reference" "#PWR04" (at 50.8 78.74 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "+3V3" (at 50.8 74.93 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 50.8 78.74 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 50.8 78.74 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid 4c9fedb5-159c-5311-a2b4-fa9180ad49db))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR04") (unit 1)))))
-(symbol (lib_id "Device:C") (at 50.8 82.55 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 0739c7ca-a2e1-54e2-a9fd-51181653d8ae)
- (property "Reference" "C2" (at 53.34 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "100nF" (at 53.34 83.82 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm" (at 50.8 82.55 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 50.8 82.55 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid cd798cce-7bc1-53e5-b0c1-c55e280f731b))
- (pin "2" (uuid 81cb2c24-a7e4-57de-bcfc-6aacd29827ad))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "C2") (unit 1)))))
-(symbol (lib_id "power:GND") (at 50.8 86.36 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 9799f0fa-7b66-5e14-87fa-c8afc2ca1ef5)
- (property "Reference" "#PWR05" (at 50.8 86.36 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "GND" (at 50.8 90.17 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 50.8 86.36 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 50.8 86.36 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid 5ce3be3d-d562-56c0-8263-013c402aae68))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR05") (unit 1)))))
-(symbol (lib_id "power:+5V") (at 76.2 78.74 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid b5f8854f-8943-58b6-968b-ef65c3ff0bd4)
- (property "Reference" "#PWR06" (at 76.2 78.74 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "+5V" (at 76.2 74.93 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 76.2 78.74 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 76.2 78.74 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid fceed35f-0edf-565e-b51a-786eee19c656))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR06") (unit 1)))))
-(symbol (lib_id "Device:C_Polarized") (at 76.2 82.55 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 3ebc91c7-1322-54fc-a76d-7f691205e3a8)
- (property "Reference" "C3" (at 78.74 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "10uF 16V" (at 78.74 83.82 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm" (at 76.2 82.55 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 76.2 82.55 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 0539be19-68e1-5790-a92e-015e9d7a85b7))
- (pin "2" (uuid 308bb71d-c609-5675-801a-d25311249b79))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "C3") (unit 1)))))
-(symbol (lib_id "power:GND") (at 76.2 86.36 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 3e2b83c5-f60c-58d7-9533-8992c9911b2e)
- (property "Reference" "#PWR07" (at 76.2 86.36 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "GND" (at 76.2 90.17 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 76.2 86.36 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 76.2 86.36 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid 9b1f45cd-22a6-50ce-bd6b-b9e818221037))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR07") (unit 1)))))
-(rectangle (start 145 14) (end 283 43) (stroke (width 0.2) (type dash)) (fill (type none)) (uuid b406208f-eded-595c-bf5a-486f90435831))
-(text "1  TEMPERATURE" (at 146.5 15.5 0) (effects (font (size 1.9 1.9) bold) (justify left top)) (uuid d8764f55-7c95-52ea-8741-f04ca1bd2ca3))
-(symbol (lib_id "aquarium-wiring:DS18B20") (at 246.38 22.86 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 20b47930-6a5b-5f4f-a43d-d3aa2d5869c8)
- (property "Reference" "J11" (at 246.38 17.78 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "DS18B20 probe" (at 254 17.78 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" (at 246.38 22.86 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 246.38 22.86 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid e82e7052-d000-550e-8c6a-f64955c34a79))
- (pin "2" (uuid ae31783d-51f2-5cc8-aab2-087e1a77a675))
- (pin "3" (uuid 5534eb97-ec4f-5869-9f2b-414538093ecd))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "J11") (unit 1)))))
-(wire (pts (xy 241.3 22.86) (xy 233.68 22.86)) (stroke (width 0) (type default)) (uuid 22b7ed77-62a5-5ea5-a925-073f0d96dfcb))
-(symbol (lib_id "power:+3V3") (at 233.68 22.86 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 09618aab-d7f5-53e3-a43f-b682b9b6c6a5)
- (property "Reference" "#PWR08" (at 233.68 22.86 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Value" "+3V3" (at 230.08 22.86 90) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "" (at 233.68 22.86 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 233.68 22.86 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 2b157e63-a5b7-5970-82e5-5a98a4e33fec))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR08") (unit 1)))))
-(wire (pts (xy 241.3 27.94) (xy 233.68 27.94)) (stroke (width 0) (type default)) (uuid 3c7c6b73-3bfa-5cf8-94c6-baa5ccc40452))
-(symbol (lib_id "power:GND") (at 233.68 27.94 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid d3eece7c-5535-5814-864d-aadff44fbb62)
- (property "Reference" "#PWR09" (at 233.68 27.94 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Value" "GND" (at 230.08 27.94 90) (effects (font (size 1.27 1.27)) (justify right)))
- (property "Footprint" "" (at 233.68 27.94 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Datasheet" "~" (at 233.68 27.94 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (pin "1" (uuid a635e570-f648-5f2d-b643-284b7de8984e))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR09") (unit 1)))))
-(wire (pts (xy 241.3 33.02) (xy 203.2 33.02)) (stroke (width 0) (type default)) (uuid fef55388-80c9-5e4a-a24d-5bd1c4582146))
-(wire (pts (xy 203.2 33.02) (xy 165.1 33.02)) (stroke (width 0) (type default)) (uuid 1e9ff29c-5a96-5e48-8f13-200da3cf723b))
-(junction (at 203.2 33.02) (diameter 0) (color 0 0 0 0) (uuid c1f4928d-cd91-5647-bf9a-6dd28ba195ea))
-(global_label "TEMP_DATA" (shape bidirectional) (at 165.1 33.02 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 02ac7f77-216d-547e-ae04-cebd455d19fb))
-(symbol (lib_id "Device:R") (at 203.2 29.21 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid bd7dbf8d-3f06-52a1-8a8e-851ce726a6fc)
- (property "Reference" "R1" (at 205.74 27.94 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "4.7k" (at 205.74 30.48 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 203.2 29.21 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 203.2 29.21 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid d1f16309-0e43-5785-9c08-b9646ee723d4))
- (pin "2" (uuid bc765c3a-1dfa-55b6-bb29-c954c9e7b8b3))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "R1") (unit 1)))))
-(symbol (lib_id "power:+3V3") (at 203.2 25.4 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 303a099c-d8bf-5dfb-98fc-bf5548a0783d)
- (property "Reference" "#PWR10" (at 203.2 25.4 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "+3V3" (at 203.2 21.59 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 203.2 25.4 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 203.2 25.4 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid fb3d8639-76ef-5659-9977-2e9ced7d980b))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR10") (unit 1)))))
-(rectangle (start 145 45) (end 283 79) (stroke (width 0.2) (type dash)) (fill (type none)) (uuid cdb2fca8-0836-545a-9c35-00efe7a73283))
-(text "2  WATER LEVEL" (at 146.5 46.5 0) (effects (font (size 1.9 1.9) bold) (justify left top)) (uuid de90c908-0cb8-57e4-bc7a-8457e1012a43))
-(symbol (lib_id "aquarium-wiring:A02YYUW") (at 246.38 54.61 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 57b8419f-344a-5e5f-b366-81d0fd2e742a)
- (property "Reference" "J12" (at 246.38 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "A02YYUW" (at 254 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" (at 246.38 54.61 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 246.38 54.61 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 56147b5f-297c-52f6-a02e-d3ff62dbb5b5))
- (pin "2" (uuid 8795ee88-7458-5580-94fe-f35c39949a95))
- (pin "3" (uuid aa972a37-a5aa-52a2-af83-66cd0fee2e9e))
- (pin "4" (uuid 3545ca78-4956-54c8-8dd4-7ed6912f02c9))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "J12") (unit 1)))))
-(wire (pts (xy 241.3 54.61) (xy 233.68 54.61)) (stroke (width 0) (type default)) (uuid f76be211-00ce-5eaa-9e78-1fc6f0b2f9a4))
-(symbol (lib_id "power:+3V3") (at 233.68 54.61 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid aa7794d4-f72f-5a39-8aa2-8dc9d90fb7da)
- (property "Reference" "#PWR11" (at 233.68 54.61 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Value" "+3V3" (at 230.08 54.61 90) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "" (at 233.68 54.61 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 233.68 54.61 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 03f80968-8eae-5c05-813b-4b1faf270c02))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR11") (unit 1)))))
-(wire (pts (xy 241.3 59.69) (xy 233.68 59.69)) (stroke (width 0) (type default)) (uuid 9e83f7d2-35c0-503f-b3cb-f54c96ca25cc))
-(symbol (lib_id "power:GND") (at 233.68 59.69 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 99d6c9d5-45e4-5709-8707-ca0b99b2e442)
- (property "Reference" "#PWR12" (at 233.68 59.69 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Value" "GND" (at 230.08 59.69 90) (effects (font (size 1.27 1.27)) (justify right)))
- (property "Footprint" "" (at 233.68 59.69 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Datasheet" "~" (at 233.68 59.69 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (pin "1" (uuid 4d0dac51-97e7-5f43-a8bc-18810c3b1770))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR12") (unit 1)))))
-(no_connect (at 241.3 64.77) (uuid 7e1fd1f4-5b28-5c3f-96ea-1cb1de72e5d7))
-(wire (pts (xy 241.3 69.85) (xy 165.1 69.85)) (stroke (width 0) (type default)) (uuid 7ac51118-07f2-54e8-92c1-e2dd6ade4031))
-(global_label "LEVEL_RX" (shape bidirectional) (at 165.1 69.85 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 243a1e49-c3fe-5e4b-a6f2-19422c3e5544))
-(rectangle (start 145 81) (end 283 111) (stroke (width 0.2) (type dash)) (fill (type none)) (uuid aee9cb2e-079f-54bc-93e9-2f44eb522278))
-(text "3  TDS" (at 146.5 82.5 0) (effects (font (size 1.9 1.9) bold) (justify left top)) (uuid 91bee7d2-9371-5809-b042-439dce76f0be))
-(symbol (lib_id "aquarium-wiring:TDS_Board") (at 246.38 91.44 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 5e2f8262-e4bc-5e1e-a5c7-cc88fc841701)
- (property "Reference" "J13" (at 246.38 86.36 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "TDS signal board" (at 254 86.36 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" (at 246.38 91.44 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 246.38 91.44 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 52c33688-e3d5-5a0b-ac8e-45076d0ba3ba))
- (pin "2" (uuid 76dccf93-fbee-5ffa-86c5-de98d4f49ef5))
- (pin "3" (uuid ae733d68-eeef-5516-8d87-6aba75bdd039))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "J13") (unit 1)))))
-(wire (pts (xy 241.3 91.44) (xy 233.68 91.44)) (stroke (width 0) (type default)) (uuid 6dbef50d-a28d-51a0-a9e1-c11dfdff3164))
-(symbol (lib_id "power:GND") (at 233.68 91.44 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 6b638534-1594-5187-aa22-11d7957d926e)
- (property "Reference" "#PWR13" (at 233.68 91.44 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Value" "GND" (at 230.08 91.44 90) (effects (font (size 1.27 1.27)) (justify right)))
- (property "Footprint" "" (at 233.68 91.44 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Datasheet" "~" (at 233.68 91.44 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (pin "1" (uuid b83f8654-ad19-5342-a06b-d281331c34cf))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR13") (unit 1)))))
-(wire (pts (xy 241.3 96.52) (xy 233.68 96.52)) (stroke (width 0) (type default)) (uuid 6a04012f-47b1-561f-9b99-ff950f9cc10d))
-(symbol (lib_id "power:+3V3") (at 233.68 96.52 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 9f6106aa-65df-548f-a528-b4a791dcd0c2)
- (property "Reference" "#PWR14" (at 233.68 96.52 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Value" "+3V3" (at 230.08 96.52 90) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "" (at 233.68 96.52 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 233.68 96.52 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 269c6938-d789-5023-a69f-4a1e413d7df7))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR14") (unit 1)))))
-(wire (pts (xy 241.3 101.6) (xy 165.1 101.6)) (stroke (width 0) (type default)) (uuid b648989c-6079-5bc7-8789-596998dabd78))
-(global_label "TDS_ADC" (shape bidirectional) (at 165.1 101.6 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 20e47700-18e5-52d8-b0d7-a40b59a3e820))
-(rectangle (start 145 113) (end 283 167) (stroke (width 0.2) (type dash)) (fill (type none)) (uuid 953086fe-e0ec-5dd1-9db0-3577b99a7c6e))
-(text "4  FLOW (5 V sensor, 3.3 V input)" (at 146.5 114.5 0) (effects (font (size 1.9 1.9) bold) (justify left top)) (uuid a1e36630-af58-5fab-9b35-67fd3a84d3c7))
-(symbol (lib_id "aquarium-wiring:Flow_Sensor") (at 246.38 124.46 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 6e3f43cd-a062-55fb-b072-a5c5056fffca)
- (property "Reference" "J14" (at 246.38 119.38 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "Hall flow sensor" (at 254 119.38 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" (at 246.38 124.46 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 246.38 124.46 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid f74f8c9b-ffbd-54bc-8169-f5f60765bf1a))
- (pin "2" (uuid 996e07e6-c826-5de3-b78d-66a7d697c608))
- (pin "3" (uuid 08e66094-f449-5daa-882b-b92509e924f1))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "J14") (unit 1)))))
-(wire (pts (xy 241.3 124.46) (xy 233.68 124.46)) (stroke (width 0) (type default)) (uuid 850bff4c-64ab-5f5c-ade2-09a21f7c8d2d))
-(symbol (lib_id "power:+5V") (at 233.68 124.46 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 6a1037ee-daf5-5445-9144-666d0f7f0366)
- (property "Reference" "#PWR15" (at 233.68 124.46 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Value" "+5V" (at 230.08 124.46 90) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "" (at 233.68 124.46 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 233.68 124.46 90) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 1b92111c-3cdc-5244-95d6-0396141a5e9e))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR15") (unit 1)))))
-(wire (pts (xy 241.3 129.54) (xy 233.68 129.54)) (stroke (width 0) (type default)) (uuid 58b38b31-7271-5362-b586-ad834174f871))
-(symbol (lib_id "power:GND") (at 233.68 129.54 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 778d5e35-8018-55fa-8bc6-0042243527c8)
- (property "Reference" "#PWR16" (at 233.68 129.54 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Value" "GND" (at 230.08 129.54 90) (effects (font (size 1.27 1.27)) (justify right)))
- (property "Footprint" "" (at 233.68 129.54 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Datasheet" "~" (at 233.68 129.54 90) (effects (font (size 1.27 1.27)) (justify right) hide))
- (pin "1" (uuid 8efa9c01-d963-5095-af83-746cbfc5e3fd))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR16") (unit 1)))))
-(wire (pts (xy 241.3 134.62) (xy 220.98 134.62)) (stroke (width 0) (type default)) (uuid 20e9241a-911d-5d19-9b4f-09f99dd4c069))
-(wire (pts (xy 220.98 134.62) (xy 213.36 134.62)) (stroke (width 0) (type default)) (uuid b59e29dc-ac57-5811-acc8-e382837e94a0))
-(junction (at 220.98 134.62) (diameter 0) (color 0 0 0 0) (uuid 3b49c982-940a-5fe8-a117-0cf0dd33815b))
-(symbol (lib_id "Device:R") (at 220.98 130.81 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 748e346c-f411-54cb-bc98-b3321a162317)
- (property "Reference" "R2" (at 218.44 129.54 0) (effects (font (size 1.27 1.27)) (justify right)))
- (property "Value" "4.7k" (at 218.44 132.08 0) (effects (font (size 1.27 1.27)) (justify right)))
- (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 220.98 130.81 0) (effects (font (size 1.27 1.27)) (justify right) hide))
- (property "Datasheet" "~" (at 220.98 130.81 0) (effects (font (size 1.27 1.27)) (justify right) hide))
- (pin "1" (uuid e8aac5d6-f2a8-574d-ad99-6c6caa96df6d))
- (pin "2" (uuid bfae7c87-9233-5189-90fb-42b726b7e37f))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "R2") (unit 1)))))
-(symbol (lib_id "power:+5V") (at 220.98 127 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid aa952475-b3ae-52ca-abc7-9a6089177499)
- (property "Reference" "#PWR17" (at 220.98 127 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "+5V" (at 220.98 123.19 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 220.98 127 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 220.98 127 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid b99c291d-4445-50e7-8a77-e120ba7524d4))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR17") (unit 1)))))
-(symbol (lib_id "Device:R") (at 209.55 134.62 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 1fffb82d-488d-573f-9e1c-ab145270c37e)
- (property "Reference" "R3" (at 209.55 129.54 90) (effects (font (size 1.27 1.27))))
- (property "Value" "10k" (at 209.55 132.08 90) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 209.55 134.62 90) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 209.55 134.62 90) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid a8dc643a-ab04-5722-99c9-af90f06a2906))
- (pin "2" (uuid ba368409-369c-5c0e-ae49-2405fbba2f9d))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "R3") (unit 1)))))
-(wire (pts (xy 205.74 134.62) (xy 200.66 134.62)) (stroke (width 0) (type default)) (uuid f7888157-6cce-5484-a02b-86078fa7ac20))
-(wire (pts (xy 200.66 134.62) (xy 190.5 134.62)) (stroke (width 0) (type default)) (uuid c9afd50d-432d-55aa-af4b-f63e3e0b2e9f))
-(wire (pts (xy 190.5 134.62) (xy 185.42 134.62)) (stroke (width 0) (type default)) (uuid c200fc59-9f71-542f-b750-0d494b76b6d0))
-(wire (pts (xy 185.42 134.62) (xy 180.34 134.62)) (stroke (width 0) (type default)) (uuid 8ea0cde1-a7b8-58c8-a114-4e137836aeb9))
-(junction (at 200.66 134.62) (diameter 0) (color 0 0 0 0) (uuid cc391a5d-c501-5c90-af65-b172c348ef8e))
-(junction (at 190.5 134.62) (diameter 0) (color 0 0 0 0) (uuid 631c3a7c-c8ec-5028-91a7-b82d37e95236))
-(junction (at 185.42 134.62) (diameter 0) (color 0 0 0 0) (uuid e50f3eae-627a-57d7-b145-28c13167d5aa))
-(symbol (lib_id "Device:R") (at 200.66 138.43 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 15564f3f-29fe-57af-bf77-1fccb1c5d33b)
- (property "Reference" "R4" (at 203.2 137.16 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "20k" (at 203.2 139.7 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 200.66 138.43 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 200.66 138.43 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid ad9439d6-fe23-53a6-a0ec-493e7d1b7290))
- (pin "2" (uuid de678443-f90d-5d11-9238-8f8abbfe6c65))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "R4") (unit 1)))))
-(symbol (lib_id "power:GND") (at 200.66 142.24 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 4c098383-13b5-5a65-8148-21d29550008c)
- (property "Reference" "#PWR18" (at 200.66 142.24 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "GND" (at 200.66 146.05 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 200.66 142.24 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 200.66 142.24 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid 268b9dc6-03f1-5473-94a0-a07cd10d7cf1))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR18") (unit 1)))))
-(symbol (lib_id "Device:C") (at 190.5 138.43 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 5bc8e150-9bdb-566b-a27e-ad5545c3e9b7)
- (property "Reference" "C1" (at 193.04 137.16 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Value" "10nF" (at 193.04 139.7 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm" (at 190.5 138.43 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (property "Datasheet" "~" (at 190.5 138.43 0) (effects (font (size 1.27 1.27)) (justify left) hide))
- (pin "1" (uuid 10b61065-dd62-5999-8e8e-4994649f4578))
- (pin "2" (uuid 5151cb36-889d-5663-b76c-7da01e4b20d0))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "C1") (unit 1)))))
-(symbol (lib_id "power:GND") (at 190.5 142.24 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid b8a9079e-2bd5-58af-b307-0c56a6ba5a1b)
- (property "Reference" "#PWR19" (at 190.5 142.24 0) (effects (font (size 1.27 1.27)) hide))
- (property "Value" "GND" (at 190.5 146.05 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 190.5 142.24 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 190.5 142.24 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid 7cca543e-e55b-5732-b0de-d22a003adb40))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "#PWR19") (unit 1)))))
-(symbol (lib_id "Connector:TestPoint") (at 185.42 134.62 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid aff83942-2f0a-5a13-9afc-37b97cdf90c8)
- (property "Reference" "TP1" (at 185.42 125.73 0) (effects (font (size 1.27 1.27))))
- (property "Value" "MEASURE HERE" (at 185.42 128.27 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm" (at 185.42 134.62 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 185.42 134.62 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid 0066461e-dacc-5933-b77f-431e6a9c650f))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "TP1") (unit 1)))))
-(symbol (lib_id "Jumper:Jumper_2_Open") (at 175.26 134.62 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 16280ab3-478b-5621-b42d-467138781801)
- (property "Reference" "JP1" (at 175.26 138.43 0) (effects (font (size 1.27 1.27))))
- (property "Value" "Leave open first" (at 175.26 140.97 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 175.26 134.62 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (at 175.26 134.62 0) (effects (font (size 1.27 1.27)) hide))
- (pin "1" (uuid 1b71e522-e913-57ca-8e2e-1f55bf565916))
- (pin "2" (uuid 51fc5c1c-d683-5226-aecb-48651e3b6b61))
- (instances (project "aquarium-wiring" (path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9" (reference "JP1") (unit 1)))))
-(wire (pts (xy 170.18 134.62) (xy 165.1 134.62)) (stroke (width 0) (type default)) (uuid 2634e039-1138-5d03-b704-6a9bb61e41a9))
-(global_label "FLOW_PULSE" (shape bidirectional) (at 165.1 134.62 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 145d1016-0c50-523a-92a9-5987f443ba4c))
-(text "Close JP1 (or add the wire to GPIO13) only after TP1 measures 2.6-3.5 V high, near 0 V low.\nNever connect SIGNAL straight to the ESP32." (at 148 152 0) (effects (font (size 1.6 1.6) bold) (justify left top)) (uuid 89bb5c00-948f-5e4e-a1e8-ef0297b4e898))
-(rectangle (start 14 99) (end 138 192) (stroke (width 0.2) (type dash)) (fill (type none)) (uuid 968433ac-81a1-59d6-b467-8ac8249b88ba))
-(text "READ BEFORE WIRING" (at 15.5 100.5 0) (effects (font (size 1.9 1.9) bold) (justify left top)) (uuid 287dbd1f-f4bb-5e30-94f5-8cf527ec7b1c))
-(text "1. Unplug USB before changing any wiring.\n2. Get the board and display working first, with no sensors.\n3. Add one sensor at a time, in the order 1 to 4.\n4. 5V goes to the flow sensor, R2 and C3 only. The rest is 3V3.\n5. Follow the printed pin labels. Wire colours vary by seller.\n\nHeader pins, component side up, USB-C at the top:" (at 17 107 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid 6f1bfb07-5648-5575-94ac-6dcd06749250))
-(text "LEFT (J2)\n1  GPIO5  -  TDS\n2  GPIO6  -  spare\n3  GPIO43  -  do not use\n4  GPIO38  -  do not use\n5  GPIO39  -  do not use\n6  GPIO40  -  temperature\n7  GPIO41  -  spare" (at 22 127 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid d6bafc34-21c1-50f4-ac07-de20974bfc63))
-(text "RIGHT (J4)\n7  5V  -  flow sensor, R2, C3\n6  GND  -  everything\n5  3V3  -  other sensors, R1, C2\n4  GPIO13  -  flow\n3  GPIO12  -  level\n2  GPIO11  -  spare\n1  GPIO42  -  spare" (at 78 127 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid e98c8125-d32a-5175-9bab-e3ee36172f83))
-(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nJ12 pin 3 (RX) stays unconnected.\nC2 and C3 go close to the sensor connectors. C3 has polarity." (at 17 152 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid e04f6f11-7c0a-5c44-bb10-70190cea2a27))
-(sheet_instances (path "/" (page "1")))
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9")
+	(paper "A4")
+	(title_block
+		(title "Aquarium monitor: sensor wiring")
+		(date "2026-12-30")
+		(rev "0.1")
+		(comment 1 "Bench test and perfboard. Not yet tested on hardware")
+	)
+	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794) (xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:Jumper_2_Open"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_2_Open"
+				(at 0 -2.286 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Jumper, 2-pole, open"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_1"
+				(arc
+					(start -1.524 1.27)
+					(mid 0 1.778)
+					(end 1.524 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "aquarium-wiring:A02YYUW"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "A02YYUW"
+				(at 0 -21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "DFRobot ultrasonic level sensor SEN0311"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "A02YYUW_0_1"
+				(rectangle
+					(start 0 3.81)
+					(end 33.02 -19.05)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "A02YYUW_1_1"
+				(pin power_in line
+					(at -5.08 0 0)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -5.08 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 -10.16 0)
+					(length 5.08)
+					(name "RX"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -5.08 -15.24 0)
+					(length 5.08)
+					(name "TX"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "aquarium-wiring:DS18B20"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "DS18B20"
+				(at 0 -16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Waterproof temperature probe"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DS18B20_0_1"
+				(rectangle
+					(start 0 3.81)
+					(end 33.02 -13.97)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "DS18B20_1_1"
+				(pin power_in line
+					(at -5.08 0 0)
+					(length 5.08)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -5.08 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -5.08 -10.16 0)
+					(length 5.08)
+					(name "DATA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "aquarium-wiring:EE05_Header"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -25.4 21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "EE05_Header"
+				(at -25.4 -21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -25.4 21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at -25.4 21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Seeed XIAO ePaper display board EE05, the two 7-pin headers"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "EE05_Header_0_1"
+				(rectangle
+					(start -25.4 19.05)
+					(end 25.4 -19.05)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "EE05_Header_1_1"
+				(pin bidirectional line
+					(at -30.48 15.24 0)
+					(length 5.08)
+					(name "GPIO5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -30.48 10.16 0)
+					(length 5.08)
+					(name "GPIO6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -30.48 5.08 0)
+					(length 5.08)
+					(name "GPIO43"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2.3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -30.48 0 0)
+					(length 5.08)
+					(name "GPIO38"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2.4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -30.48 -5.08 0)
+					(length 5.08)
+					(name "GPIO39"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2.5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -30.48 -10.16 0)
+					(length 5.08)
+					(name "GPIO40"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2.6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -30.48 -15.24 0)
+					(length 5.08)
+					(name "GPIO41"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2.7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 30.48 -15.24 180)
+					(length 5.08)
+					(name "GPIO42"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 30.48 -10.16 180)
+					(length 5.08)
+					(name "GPIO11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 30.48 -5.08 180)
+					(length 5.08)
+					(name "GPIO12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4.3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 30.48 0 180)
+					(length 5.08)
+					(name "GPIO13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4.4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 30.48 5.08 180)
+					(length 5.08)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4.5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 30.48 10.16 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4.6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 30.48 15.24 180)
+					(length 5.08)
+					(name "5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4.7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "aquarium-wiring:Flow_Sensor"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Flow_Sensor"
+				(at 0 -16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Plastic 3/4 inch Hall flow sensor, 1-60 L/min"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Flow_Sensor_0_1"
+				(rectangle
+					(start 0 3.81)
+					(end 33.02 -13.97)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Flow_Sensor_1_1"
+				(pin power_in line
+					(at -5.08 0 0)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -5.08 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 5.08)
+					(name "SIGNAL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "aquarium-wiring:TDS_Board"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TDS_Board"
+				(at 0 -16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "DFRobot TDS signal board SEN0244"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TDS_Board_0_1"
+				(rectangle
+					(start 0 3.81)
+					(end 33.02 -13.97)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TDS_Board_1_1"
+				(pin power_in line
+					(at -5.08 0 0)
+					(length 5.08)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -5.08 0)
+					(length 5.08)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -5.08 -10.16 0)
+					(length 5.08)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+3V3"
+			(power global)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(hide yes)
+					(name "+3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+5V"
+			(power global)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(hide yes)
+					(name "+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(rectangle
+		(start 14 14)
+		(end 138 96)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "7b8927a9-7bf4-58ad-92b6-85d1f7afb407")
+	)
+	(rectangle
+		(start 145 113)
+		(end 283 167)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "953086fe-e0ec-5dd1-9db0-3577b99a7c6e")
+	)
+	(rectangle
+		(start 14 99)
+		(end 138 192)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "968433ac-81a1-59d6-b467-8ac8249b88ba")
+	)
+	(rectangle
+		(start 145 81)
+		(end 283 111)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "aee9cb2e-079f-54bc-93e9-2f44eb522278")
+	)
+	(rectangle
+		(start 145 14)
+		(end 283 43)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "b406208f-eded-595c-bf5a-486f90435831")
+	)
+	(rectangle
+		(start 145 45)
+		(end 283 79)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "cdb2fca8-0836-545a-9c35-00efe7a73283")
+	)
+	(text "READ BEFORE WIRING"
+		(exclude_from_sim no)
+		(at 15.5 100.5 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "287dbd1f-f4bb-5e30-94f5-8cf527ec7b1c")
+	)
+	(text "1. Unplug USB before changing any wiring.\n2. Get the board and display working first, with no sensors.\n3. Add one sensor at a time, in the order 1 to 4.\n4. 5V goes to the flow sensor, R2 and C3 only. The rest is 3V3.\n5. Follow the printed pin labels. Wire colours vary by seller.\n\nHeader pins, component side up, USB-C at the top:"
+		(exclude_from_sim no)
+		(at 17 107 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "6f1bfb07-5648-5575-94ac-6dcd06749250")
+	)
+	(text "Close JP1 (or add the wire to GPIO13) only after TP1 measures 2.6-3.5 V high, near 0 V low.\nNever connect SIGNAL straight to the ESP32."
+		(exclude_from_sim no)
+		(at 148 152 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "89bb5c00-948f-5e4e-a1e8-ef0297b4e898")
+	)
+	(text "3  TDS"
+		(exclude_from_sim no)
+		(at 146.5 82.5 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "91bee7d2-9371-5809-b042-439dce76f0be")
+	)
+	(text "EE05 BOARD HEADERS (component side up, USB-C at the top)"
+		(exclude_from_sim no)
+		(at 15.5 15.5 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "93a7bb96-b1de-5f9e-b9db-3b5061f8e67d")
+	)
+	(text "4  FLOW (5 V sensor, 3.3 V input)"
+		(exclude_from_sim no)
+		(at 146.5 114.5 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "a1e36630-af58-5fab-9b35-67fd3a84d3c7")
+	)
+	(text "LEFT (J2)\n1  GPIO5  -  TDS\n2  GPIO6  -  spare\n3  GPIO43  -  do not use\n4  GPIO38  -  do not use\n5  GPIO39  -  do not use\n6  GPIO40  -  temperature\n7  GPIO41  -  spare"
+		(exclude_from_sim no)
+		(at 22 127 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "d6bafc34-21c1-50f4-ac07-de20974bfc63")
+	)
+	(text "1  TEMPERATURE"
+		(exclude_from_sim no)
+		(at 146.5 15.5 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "d8764f55-7c95-52ea-8741-f04ca1bd2ca3")
+	)
+	(text "2  WATER LEVEL"
+		(exclude_from_sim no)
+		(at 146.5 46.5 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "de90c908-0cb8-57e4-bc7a-8457e1012a43")
+	)
+	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nJ12 pin 3 (RX) stays unconnected.\nC2 and C3 go close to the sensor connectors. C3 has polarity."
+		(exclude_from_sim no)
+		(at 17 152 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "e04f6f11-7c0a-5c44-bb10-70190cea2a27")
+	)
+	(text "RIGHT (J4)\n7  5V  -  flow sensor, R2, C3\n6  GND  -  everything\n5  3V3  -  other sensors, R1, C2\n4  GPIO13  -  flow\n3  GPIO12  -  level\n2  GPIO11  -  spare\n1  GPIO42  -  spare"
+		(exclude_from_sim no)
+		(at 78 127 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "e98c8125-d32a-5175-9bab-e3ee36172f83")
+	)
+	(junction
+		(at 220.98 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3b49c982-940a-5fe8-a117-0cf0dd33815b")
+	)
+	(junction
+		(at 190.5 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "631c3a7c-c8ec-5028-91a7-b82d37e95236")
+	)
+	(junction
+		(at 203.2 33.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1f4928d-cd91-5647-bf9a-6dd28ba195ea")
+	)
+	(junction
+		(at 200.66 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cc391a5d-c501-5c90-af65-b172c348ef8e")
+	)
+	(junction
+		(at 185.42 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e50f3eae-627a-57d7-b145-28c13167d5aa")
+	)
+	(no_connect
+		(at 106.68 53.34)
+		(uuid "2a96d0d8-70f5-50da-8571-60b30e7e99ec")
+	)
+	(no_connect
+		(at 45.72 43.18)
+		(uuid "43e0cbe0-35d9-5b60-b08e-81478e54917b")
+	)
+	(no_connect
+		(at 241.3 64.77)
+		(uuid "7e1fd1f4-5b28-5c3f-96ea-1cb1de72e5d7")
+	)
+	(no_connect
+		(at 45.72 33.02)
+		(uuid "b2f0423d-39dd-5757-b7e6-d82631784806")
+	)
+	(no_connect
+		(at 45.72 58.42)
+		(uuid "bf1e41a6-1c6d-5bdc-a467-06750b6323b7")
+	)
+	(no_connect
+		(at 106.68 58.42)
+		(uuid "f0eb08a0-9cbb-5176-82d0-b51b967bbb6d")
+	)
+	(no_connect
+		(at 45.72 38.1)
+		(uuid "f7f86ca3-169f-5c0a-b880-d07356c4f113")
+	)
+	(no_connect
+		(at 45.72 48.26)
+		(uuid "ff45ba8c-a107-5968-b5c9-a51723826f5a")
+	)
+	(wire
+		(pts
+			(xy 203.2 33.02) (xy 165.1 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e9ff29c-5a96-5e48-8f13-200da3cf723b")
+	)
+	(wire
+		(pts
+			(xy 241.3 134.62) (xy 220.98 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20e9241a-911d-5d19-9b4f-09f99dd4c069")
+	)
+	(wire
+		(pts
+			(xy 241.3 22.86) (xy 233.68 22.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22b7ed77-62a5-5ea5-a925-073f0d96dfcb")
+	)
+	(wire
+		(pts
+			(xy 170.18 134.62) (xy 165.1 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2634e039-1138-5d03-b704-6a9bb61e41a9")
+	)
+	(wire
+		(pts
+			(xy 241.3 27.94) (xy 233.68 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c7c6b73-3bfa-5cf8-94c6-baa5ccc40452")
+	)
+	(wire
+		(pts
+			(xy 241.3 129.54) (xy 233.68 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58b38b31-7271-5362-b586-ad834174f871")
+	)
+	(wire
+		(pts
+			(xy 241.3 96.52) (xy 233.68 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a04012f-47b1-561f-9b99-ff950f9cc10d")
+	)
+	(wire
+		(pts
+			(xy 241.3 91.44) (xy 233.68 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dbef50d-a28d-51a0-a9e1-c11dfdff3164")
+	)
+	(wire
+		(pts
+			(xy 241.3 69.85) (xy 165.1 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ac51118-07f2-54e8-92c1-e2dd6ade4031")
+	)
+	(wire
+		(pts
+			(xy 241.3 124.46) (xy 233.68 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "850bff4c-64ab-5f5c-ade2-09a21f7c8d2d")
+	)
+	(wire
+		(pts
+			(xy 185.42 134.62) (xy 180.34 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ea0cde1-a7b8-58c8-a114-4e137836aeb9")
+	)
+	(wire
+		(pts
+			(xy 241.3 59.69) (xy 233.68 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e83f7d2-35c0-503f-b3cb-f54c96ca25cc")
+	)
+	(wire
+		(pts
+			(xy 220.98 134.62) (xy 213.36 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b59e29dc-ac57-5811-acc8-e382837e94a0")
+	)
+	(wire
+		(pts
+			(xy 241.3 101.6) (xy 165.1 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b648989c-6079-5bc7-8789-596998dabd78")
+	)
+	(wire
+		(pts
+			(xy 190.5 134.62) (xy 185.42 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c200fc59-9f71-542f-b750-0d494b76b6d0")
+	)
+	(wire
+		(pts
+			(xy 200.66 134.62) (xy 190.5 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9afd50d-432d-55aa-af4b-f63e3e0b2e9f")
+	)
+	(wire
+		(pts
+			(xy 241.3 54.61) (xy 233.68 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f76be211-00ce-5eaa-9e78-1fc6f0b2f9a4")
+	)
+	(wire
+		(pts
+			(xy 205.74 134.62) (xy 200.66 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7888157-6cce-5484-a02b-86078fa7ac20")
+	)
+	(wire
+		(pts
+			(xy 241.3 33.02) (xy 203.2 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fef55388-80c9-5e4a-a24d-5bd1c4582146")
+	)
+	(global_label "TEMP_DATA"
+		(shape bidirectional)
+		(at 165.1 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "02ac7f77-216d-547e-ae04-cebd455d19fb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "FLOW_PULSE"
+		(shape bidirectional)
+		(at 165.1 134.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "145d1016-0c50-523a-92a9-5987f443ba4c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "TDS_ADC"
+		(shape bidirectional)
+		(at 165.1 101.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "20e47700-18e5-52d8-b0d7-a40b59a3e820")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "LEVEL_RX"
+		(shape bidirectional)
+		(at 165.1 69.85 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "243a1e49-c3fe-5e4b-a6f2-19422c3e5544")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "FLOW_PULSE"
+		(shape bidirectional)
+		(at 106.68 43.18 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "300f2fa0-8ff3-5cb1-8a36-b4fdb3c80f4f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 106.68 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "TDS_ADC"
+		(shape bidirectional)
+		(at 45.72 27.94 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4cce279f-d5e6-59d9-8078-e49061177e5b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 45.72 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "LEVEL_RX"
+		(shape bidirectional)
+		(at 106.68 48.26 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "61446e7f-0f57-598a-bbda-87e4208650dd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 106.68 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "TEMP_DATA"
+		(shape bidirectional)
+		(at 45.72 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f3ef1ed2-ef67-5acf-a5f4-fe4e7b138544")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 45.72 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 106.68 27.94 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "06275015-02fe-59d5-b048-b007cc3d05b0")
+		(property "Reference" "#PWR01"
+			(at 106.68 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+5V"
+			(at 110.28 27.94 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 27.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ddf3fb53-5cfb-5920-8c46-c5ee954e0019")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 50.8 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0739c7ca-a2e1-54e2-a9fd-51181653d8ae")
+		(property "Reference" "C2"
+			(at 53.34 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 53.34 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:C_Disc_P5.00mm_BigPads"
+			(at 50.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cd798cce-7bc1-53e5-b0c1-c55e280f731b")
+		)
+		(pin "2"
+			(uuid "81cb2c24-a7e4-57de-bcfc-6aacd29827ad")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 233.68 22.86 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "09618aab-d7f5-53e3-a43f-b682b9b6c6a5")
+		(property "Reference" "#PWR08"
+			(at 233.68 22.86 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 230.08 22.86 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 22.86 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 22.86 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2b157e63-a5b7-5970-82e5-5a98a4e33fec")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 200.66 138.43 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15564f3f-29fe-57af-bf77-1fccb1c5d33b")
+		(property "Reference" "R4"
+			(at 203.2 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "20k"
+			(at 203.2 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:R_Axial_P10.16mm_BigPads"
+			(at 200.66 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad9439d6-fe23-53a6-a0ec-493e7d1b7290")
+		)
+		(pin "2"
+			(uuid "de678443-f90d-5d11-9238-8f8abbfe6c65")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Open")
+		(at 175.26 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "16280ab3-478b-5621-b42d-467138781801")
+		(property "Reference" "JP1"
+			(at 175.26 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Leave open first"
+			(at 175.26 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:PinHeader_1x02_BigPads"
+			(at 175.26 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 175.26 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b71e522-e913-57ca-8e2e-1f55bf565916")
+		)
+		(pin "2"
+			(uuid "51fc5c1c-d683-5226-aecb-48651e3b6b61")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 106.68 38.1 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1db0c1d8-e831-560a-b517-db4024fb6db3")
+		(property "Reference" "#PWR03"
+			(at 106.68 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 110.28 38.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "52373c53-e4aa-5bad-8030-fe13cd574a6e")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 209.55 134.62 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1fffb82d-488d-573f-9e1c-ab145270c37e")
+		(property "Reference" "R3"
+			(at 209.55 129.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 209.55 132.08 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:R_Axial_P10.16mm_BigPads"
+			(at 209.55 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 209.55 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 209.55 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a8dc643a-ab04-5722-99c9-af90f06a2906")
+		)
+		(pin "2"
+			(uuid "ba368409-369c-5c0e-ae49-2405fbba2f9d")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "aquarium-wiring:DS18B20")
+		(at 246.38 22.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "20b47930-6a5b-5f4f-a43d-d3aa2d5869c8")
+		(property "Reference" "J11"
+			(at 246.38 17.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DS18B20 probe"
+			(at 254 17.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:JST_XH_1x03_BigPads"
+			(at 246.38 22.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 22.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 246.38 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e82e7052-d000-550e-8c6a-f64955c34a79")
+		)
+		(pin "2"
+			(uuid "ae31783d-51f2-5cc8-aab2-087e1a77a675")
+		)
+		(pin "3"
+			(uuid "5534eb97-ec4f-5869-9f2b-414538093ecd")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "J11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 203.2 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "303a099c-d8bf-5dfb-98fc-bf5548a0783d")
+		(property "Reference" "#PWR10"
+			(at 203.2 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 203.2 21.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fb3d8639-76ef-5659-9977-2e9ced7d980b")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 76.2 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3e2b83c5-f60c-58d7-9533-8992c9911b2e")
+		(property "Reference" "#PWR07"
+			(at 76.2 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 76.2 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9b1f45cd-22a6-50ce-bd6b-b9e818221037")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 76.2 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3ebc91c7-1322-54fc-a76d-7f691205e3a8")
+		(property "Reference" "C3"
+			(at 78.74 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF 16V"
+			(at 78.74 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:CP_Radial_D5.0mm_P2.50mm_BigPads"
+			(at 76.2 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0539be19-68e1-5790-a92e-015e9d7a85b7")
+		)
+		(pin "2"
+			(uuid "308bb71d-c609-5675-801a-d25311249b79")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 50.8 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "49fae1f6-5688-5f93-8eae-c7eec6ed25e2")
+		(property "Reference" "#PWR04"
+			(at 50.8 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 50.8 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4c9fedb5-159c-5311-a2b4-fa9180ad49db")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 200.66 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4c098383-13b5-5a65-8148-21d29550008c")
+		(property "Reference" "#PWR18"
+			(at 200.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 200.66 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 200.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "268b9dc6-03f1-5473-94a0-a07cd10d7cf1")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 106.68 33.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "51809da3-34bc-5509-b3b8-810be6a5a88d")
+		(property "Reference" "#PWR02"
+			(at 106.68 33.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "GND"
+			(at 110.28 33.02 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 33.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 33.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eff89546-d6a5-51ca-9b8c-16354337bd32")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "aquarium-wiring:A02YYUW")
+		(at 246.38 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "57b8419f-344a-5e5f-b366-81d0fd2e742a")
+		(property "Reference" "J12"
+			(at 246.38 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "A02YYUW"
+			(at 254 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:JST_XH_1x04_BigPads"
+			(at 246.38 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 246.38 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "56147b5f-297c-52f6-a02e-d3ff62dbb5b5")
+		)
+		(pin "2"
+			(uuid "8795ee88-7458-5580-94fe-f35c39949a95")
+		)
+		(pin "3"
+			(uuid "aa972a37-a5aa-52a2-af83-66cd0fee2e9e")
+		)
+		(pin "4"
+			(uuid "3545ca78-4956-54c8-8dd4-7ed6912f02c9")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 190.5 138.43 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5bc8e150-9bdb-566b-a27e-ad5545c3e9b7")
+		(property "Reference" "C1"
+			(at 193.04 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10nF"
+			(at 193.04 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:C_Disc_P5.00mm_BigPads"
+			(at 190.5 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "10b61065-dd62-5999-8e8e-4994649f4578")
+		)
+		(pin "2"
+			(uuid "5151cb36-889d-5663-b76c-7da01e4b20d0")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "aquarium-wiring:TDS_Board")
+		(at 246.38 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e2f8262-e4bc-5e1e-a5c7-cc88fc841701")
+		(property "Reference" "J13"
+			(at 246.38 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TDS signal board"
+			(at 254 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:JST_XH_1x03_BigPads"
+			(at 246.38 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 246.38 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "52c33688-e3d5-5a0b-ac8e-45076d0ba3ba")
+		)
+		(pin "2"
+			(uuid "76dccf93-fbee-5ffa-86c5-de98d4f49ef5")
+		)
+		(pin "3"
+			(uuid "ae733d68-eeef-5516-8d87-6aba75bdd039")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 233.68 124.46 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6a1037ee-daf5-5445-9144-666d0f7f0366")
+		(property "Reference" "#PWR15"
+			(at 233.68 124.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+5V"
+			(at 230.08 124.46 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 124.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 124.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b92111c-3cdc-5244-95d6-0396141a5e9e")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 91.44 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6b638534-1594-5187-aa22-11d7957d926e")
+		(property "Reference" "#PWR13"
+			(at 233.68 91.44 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "GND"
+			(at 230.08 91.44 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 91.44 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 91.44 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b83f8654-ad19-5342-a06b-d281331c34cf")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "aquarium-wiring:Flow_Sensor")
+		(at 246.38 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6e3f43cd-a062-55fb-b072-a5c5056fffca")
+		(property "Reference" "J14"
+			(at 246.38 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Hall flow sensor"
+			(at 254 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:JST_XH_1x03_BigPads"
+			(at 246.38 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 246.38 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f74f8c9b-ffbd-54bc-8169-f5f60765bf1a")
+		)
+		(pin "2"
+			(uuid "996e07e6-c826-5de3-b78d-66a7d697c608")
+		)
+		(pin "3"
+			(uuid "08e66094-f449-5daa-882b-b92509e924f1")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "J14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 220.98 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "748e346c-f411-54cb-bc98-b3321a162317")
+		(property "Reference" "R2"
+			(at 218.44 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 218.44 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:R_Axial_P10.16mm_BigPads"
+			(at 220.98 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e8aac5d6-f2a8-574d-ad99-6c6caa96df6d")
+		)
+		(pin "2"
+			(uuid "bfae7c87-9233-5189-90fb-42b726b7e37f")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 129.54 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "778d5e35-8018-55fa-8bc6-0042243527c8")
+		(property "Reference" "#PWR16"
+			(at 233.68 129.54 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "GND"
+			(at 230.08 129.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 129.54 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 129.54 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8efa9c01-d963-5095-af83-746cbfc5e3fd")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 50.8 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9799f0fa-7b66-5e14-87fa-c8afc2ca1ef5")
+		(property "Reference" "#PWR05"
+			(at 50.8 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 50.8 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5ce3be3d-d562-56c0-8263-013c402aae68")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 59.69 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "99d6c9d5-45e4-5709-8707-ca0b99b2e442")
+		(property "Reference" "#PWR12"
+			(at 233.68 59.69 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "GND"
+			(at 230.08 59.69 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 59.69 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 59.69 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4d0dac51-97e7-5f43-a8bc-18810c3b1770")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 233.68 96.52 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9f6106aa-65df-548f-a528-b4a791dcd0c2")
+		(property "Reference" "#PWR14"
+			(at 233.68 96.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 230.08 96.52 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 96.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 96.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "269c6938-d789-5023-a69f-4a1e413d7df7")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 233.68 54.61 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa7794d4-f72f-5a39-8aa2-8dc9d90fb7da")
+		(property "Reference" "#PWR11"
+			(at 233.68 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 230.08 54.61 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "03f80968-8eae-5c05-813b-4b1faf270c02")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 220.98 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa952475-b3ae-52ca-abc7-9a6089177499")
+		(property "Reference" "#PWR17"
+			(at 220.98 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 220.98 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b99c291d-4445-50e7-8a77-e120ba7524d4")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 185.42 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aff83942-2f0a-5a13-9afc-37b97cdf90c8")
+		(property "Reference" "TP1"
+			(at 185.42 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MEASURE HERE"
+			(at 185.42 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:TestPoint_D2.4mm_Drill1.0mm"
+			(at 185.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 185.42 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0066461e-dacc-5933-b77f-431e6a9c650f")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 76.2 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b5f8854f-8943-58b6-968b-ef65c3ff0bd4")
+		(property "Reference" "#PWR06"
+			(at 76.2 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 76.2 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fceed35f-0edf-565e-b51a-786eee19c656")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 190.5 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b8a9079e-2bd5-58af-b307-0c56a6ba5a1b")
+		(property "Reference" "#PWR19"
+			(at 190.5 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 190.5 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7cca543e-e55b-5732-b0de-d22a003adb40")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 203.2 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bd7dbf8d-3f06-52a1-8a8e-851ce726a6fc")
+		(property "Reference" "R1"
+			(at 205.74 27.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 205.74 30.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:R_Axial_P10.16mm_BigPads"
+			(at 203.2 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d1f16309-0e43-5785-9c08-b9646ee723d4")
+		)
+		(pin "2"
+			(uuid "bc765c3a-1dfa-55b6-bb29-c954c9e7b8b3")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 27.94 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3eece7c-5535-5814-864d-aadff44fbb62")
+		(property "Reference" "#PWR09"
+			(at 233.68 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "GND"
+			(at 230.08 27.94 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 27.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a635e570-f648-5f2d-b643-284b7de8984e")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "aquarium-wiring:EE05_Header")
+		(at 76.2 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e6cc3209-06e2-5753-86aa-79ddbda61bad")
+		(property "Reference" "U1"
+			(at 50.8 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Seeed EE05"
+			(at 60.96 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:EE05_Socket"
+			(at 76.2 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "J2.1"
+			(uuid "c5ea3b43-e0e1-518a-9a71-f5beaa062045")
+		)
+		(pin "J2.2"
+			(uuid "20c126b5-d682-5192-9e9e-a574a5d41929")
+		)
+		(pin "J2.3"
+			(uuid "3fb9024b-9386-5a59-9f4d-1aab25081bf8")
+		)
+		(pin "J2.4"
+			(uuid "9e88e1c1-b394-57b5-b97f-ea9f5a10cabc")
+		)
+		(pin "J2.5"
+			(uuid "856cb18c-b6e1-5f54-a4b6-7429cb825359")
+		)
+		(pin "J2.6"
+			(uuid "c108041e-2b1e-58f1-b1c5-4fea69942b2d")
+		)
+		(pin "J2.7"
+			(uuid "007b469b-0df6-5bd0-a8e1-01d5cc7cbcd1")
+		)
+		(pin "J4.7"
+			(uuid "1134cf8c-80b2-543b-b455-c31498fe5039")
+		)
+		(pin "J4.6"
+			(uuid "c150ca2a-894e-5035-ae81-1925d10aa901")
+		)
+		(pin "J4.5"
+			(uuid "a2710541-623f-59a5-adbe-2b3cec628ecc")
+		)
+		(pin "J4.4"
+			(uuid "c8f181d4-4685-563f-918c-854173816fea")
+		)
+		(pin "J4.3"
+			(uuid "42b697f3-4338-5d1a-aad8-f9b9c8e6308a")
+		)
+		(pin "J4.2"
+			(uuid "834ecfb2-9ca2-5983-a54a-f0aae2c38f75")
+		)
+		(pin "J4.1"
+			(uuid "3f45237e-9885-550b-8fbc-6c086053941f")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )
