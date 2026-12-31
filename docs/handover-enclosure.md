@@ -1,7 +1,7 @@
 # Handover: enclosure design in Fusion 360
 
 Written 2026-12-31. Read this with section 4 (Enclosure) and "Carrier board prototype" in the
-[implementation plan](implementation-plan.md). This is phase 6, started early: the design can begin now, but
+[implementation plan](implementation-plan.md). This is phase 6, started early: the model exists, but
 nothing should be printed in full before the parts are measured.
 
 ## Changed since the first version (commit `1d0eb7a`)
@@ -34,15 +34,61 @@ both the board and the glass.
 |---|---|
 | Carrier board | Laid out and routed, KiCad reports 0 errors. **Not milled, not tested** |
 | Firmware, phases 1 and 2 | Compiles. Not tested on hardware |
-| Enclosure | Concept agreed, nothing modelled |
+| Enclosure | Modelled in Fusion and checked for overlaps, see [The model](#the-model). **Not exported, not printed** |
 | Dimensions | From board files, datasheets and photos. **None measured on real parts** |
 
 ## Working agreement
 
 - Work directly on `main`: commit and push there, no feature branches or pull requests.
 - The repository is public. Never commit `firmware/secrets.yaml` or personal details.
-- Put the files in `enclosure/`: `aquarium-monitor.f3d`, `aquarium-monitor.step` and one `.3mf` per printed part.
-- Make every dimension below a user parameter, so that measured values can replace it later.
+- Put the files in `enclosure/`: `aquarium-monitor.f3d`, `aquarium-monitor.step` (printed parts only) and one `.3mf` per printed part.
+- Keep every dimension a user parameter, so that measured values can replace it later.
+
+## The model
+
+The Fusion document is called `Enclosure` and is saved in the user's Fusion cloud. The repository has no copy of it yet.
+The closed case is 130 x 72 x 23 mm.
+
+| Component | Contents |
+|---|---|
+| `Reference` | Display with ribbon, EE05, flow jack, cables, plugs, screws and the imported carrier board. Not printed |
+| `FrontHalf` | Window, four bosses for inserts, glass ribs, four snap clips, lower halves of the cable openings |
+| `BackHalf` | Counterbored bosses, plunger guide, cable tie posts, bottom vents, USB-C opening, two keyholes, engraved labels |
+| `PlungerKey2`, `PlungerKey3` | One plunger each. Lay them into the back half before closing the case |
+| `Stand` | Desk stand, 68 mm wide, screen leans back 15 degrees. Its round hooks go into the keyholes of the back half |
+
+- **Openings on the USB side**, from top to bottom: TDS, flow jack, USB-C, level, temperature. All lie in the seam between the
+  halves at z = 4.5, except USB-C, which is in the back half. Inside, the level cable crosses above the TDS board to J12 on the +y edge.
+- **Screws:** M3 x 8 from the back. They end 2.5 mm before the front face. A 0.3 mm skin under each screw head lets the
+  back print without support: push the screw through it the first time.
+- **Stand:** print it on its side, with support under the upper hook. A push of about 1.4 N at the centre of the screen tips
+  it back, calculated from estimated weights. The parameter `standRear` makes the base longer.
+- **USB-C:** the wall around the opening is only 1.2 mm thick, because the connector reaches into it.
+
+### Joints
+
+The joints are for looking inside and do not affect the printed parts.
+
+| Joint | Moves | Range |
+|---|---|---|
+| `SlideBoard` | Board, display with ribbon, EE05, jack, cables, away from the front half | 0 to 60 mm |
+| `SlideBack` | Back half and plungers, away from the board | 0 to 60 mm |
+| `SlideStand` | Stand, away from the back half | 0 to 60 mm |
+| `PressKey2`, `PressKey3` | One plunger. It touches the key at -0.3 mm | -0.6 to 0.3 mm |
+
+- Set every joint to 0 before exporting. If Fusion offers to capture the position after a drag, choose Revert.
+- Joint limits are fixed numbers and do not follow the parameters.
+- The imported board does not follow `pcbW` and `pcbH` either. After a board change, export it again as described below.
+
+### Sizes that are assumptions
+
+| Item | Value | Parameters |
+|---|---|---|
+| Flow jack, small threaded type (PJ-392A style) | M6 thread 4.5 long, body 8 in diameter and 12 long, 6.2 hole | `jackThreadL`, `jackBodyD`, `jackBodyL`, `jackHoleD` |
+| Grommets, slit so that they fit around a cable | 5.5 hole, 7.5 flange, 1.5 panel | `grommetHoleD`, `grommetFlangeD`, `grommetPanelT` |
+| Sensor cables | 4 in diameter | `cableD` |
+| Travel of Key2 and Key3 | 0.3 | `keyTravel` |
+| Heat-set inserts | 4.0 hole, 4.3 deep | `insertHoleD`, `insertHoleDepth` |
 
 ## Agreed concept
 
@@ -114,8 +160,8 @@ of the board and +z points to the back of the case. All values in mm.
 - **Snap clips.** So short that they barely flex: cut relief slots beside them. Keep them off the ribbon side.
 - **USB side wall.** Recess the inside for the 22 mm wide breakout, which sticks out 1 mm past the board. The connector
   reaches 2 mm past the board, so keep the wall thin around it and leave room for the plug's housing.
-- **Side wall.** Between the breakout and the bosses it is free for 15.5 mm on the +y side and 12.5 mm on the -y side, and above
-  it from z of about 9. A jack centred at z of 9 or more can reach in above the flat part of the TDS board.
+- **Side wall.** The jack and the three cable openings fill the space between the breakout and the bosses. Larger grommets or a larger jack
+  do not fit beside each other at z = 4.5.
 - **Cable openings.** The level and TDS cables end in plugs, and the level plug is about 10 x 5 mm. Notches in the seam between the two
   halves let the cables be laid in with the plugs on. Closed holes would have to be large enough for the plugs. Add a rubber
   grommet to each opening and a point inside to tie each cable down, so that a pull does not reach the connectors.
@@ -124,14 +170,14 @@ of the board and +z points to the back of the case. All values in mm.
 - **TDS probe plug.** It is inserted from the +y side. Keep the space between the TDS board and the long wall free there, x -40 to -24.
 - **Plungers.** 17.5 mm from the key to the edge of the glass, plus the clip space and the wall. Keep x 37 to 50, y 13 to 33 clear.
 - **Ribbon.** It bulges to x of about 60. Leave space between it and the end wall, and no sharp edges.
-- **Wi-Fi antenna.** Its position is not recorded. Find it on the real board and keep metal and cables away from it.
-- **Material and environment.** PETG or ASA. Low vents only, no openings on top. Splash-resistant, not waterproof.
+- **Wi-Fi antenna.** Its position is not recorded and it is not in the model. Find it on the real board and keep metal and cables away from it.
+- **Material and environment.** PETG or ASA. Low vents only, no openings on top except the plungers. Splash-resistant, not waterproof.
 
-## Decide with the user first
+## Decisions
 
-1. Plungers on the top or the bottom edge? Bottom needs the display rotated by 180 degrees in the firmware, and moves USB from the right to the left.
-2. Which 3.5 mm jack? Its thread, body length and nut size are needed. Are cable notches in the seam with grommets fine?
-3. Desk stand, wall mount or both?
+1. **Plungers on the top edge.** The firmware does not need a rotated display.
+2. **Flow jack:** small type with a threaded barrel. Notches in the seam with grommets for the other three cables.
+3. **Desk stand and wall mount.** Both use the same two keyholes, 60 mm apart. Wall screws: head up to 8 mm wide and 3 mm high.
 
 ## Measure before printing the full case
 
@@ -141,8 +187,11 @@ of the board and +z points to the back of the case. All values in mm.
 - [ ] ESP board on its header strips: height and position of Key2 and Key3
 - [ ] Jack, grommets, heat-set inserts and screws
 - [ ] Diameter of the three sensor cables, and size of the level and TDS plugs
+- [ ] Travel of Key2 and Key3
+- [ ] Position of the Wi-Fi antenna
 
-Print a small test piece first: the window corner with a clip and a boss, and the plunger area.
+Print a small test piece first: the window corner with a clip and a boss, and the plunger area. The strength of the clips and of
+the stand's hooks is untested.
 
 ## 3D reference for Fusion
 
@@ -157,13 +206,10 @@ Export the board with its parts as STEP and insert it into Fusion. Run this from
 - **The ESP board, glass and ribbon are missing from it**, because their models are VRML files. Model them as simple boxes from the tables.
 - The USB-C and TDS boards in it are simplified stand-ins, not the manufacturers' models.
 
-## Prompt for the enclosure design
+## Next steps
 
-```text
-Work directly on main: commit and push there, no feature branches or pull requests.
-
-Read docs/handover-enclosure.md and section 4 of docs/implementation-plan.md. Design the
-enclosure in Fusion 360 as a parametric model for 3D printing. Ask me the open questions in
-the handover first. Then model the reference parts, the front half and the back half, and
-show me each step before moving on.
-```
+1. Measure the real parts and put the values into the parameters.
+2. Print the test pieces, then correct the clearances.
+3. Export `aquarium-monitor.f3d`, `aquarium-monitor.step` (printed parts only) and one `.3mf` per printed part to `enclosure/`.
+4. Print the full case.
+5. Design the A02YYUW sensor mount.

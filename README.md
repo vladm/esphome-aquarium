@@ -2,7 +2,7 @@
 
 ESP32-S3 aquarium monitor with ESPHome, Home Assistant and an ePaper display.
 
-Status: the phase 1 (board and display) and phase 2 (sensors) firmware compiles. A [carrier board](hardware/wiring/aquarium-wiring.kicad_pcb) for home milling is designed, and the 3D-printed enclosure is next. Nothing has been tested on hardware yet. See the [implementation plan](docs/implementation-plan.md).
+Status: the phase 1 (board and display) and phase 2 (sensors) firmware compiles. A [carrier board](hardware/wiring/aquarium-wiring.kicad_pcb) for home milling is designed, and the 3D-printed enclosure is modelled but not printed. Nothing has been tested on hardware yet. See the [implementation plan](docs/implementation-plan.md).
 
 ## Build and flash
 

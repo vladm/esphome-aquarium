@@ -1,8 +1,8 @@
 # Aquarium monitor: implementation plan
 
-Status, 2026-12-31: phase 1 and 2 firmware is written and compiles. The carrier board is laid out to fit the enclosure
-concept, but not milled. Nothing has been tested on hardware yet.
-Next: design the enclosure, see the [enclosure handover](handover-enclosure.md). The bench test, part 2b of the
+Status, 2026-12-31: phase 1 and 2 firmware is written and compiles. The carrier board is laid out,
+but not milled. The enclosure is modelled in Fusion, but not exported or printed. Nothing has been tested on hardware yet.
+Next: measure the real parts and print test pieces, see the [enclosure handover](handover-enclosure.md). The bench test, part 2b of the
 [phase 2 handover](handover-phase-2.md), starts when hardware arrives.
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
@@ -47,8 +47,9 @@ enclosure designed in Fusion 360.
 | 2.54 mm screw terminals for the carrier board: 3x 3-pin | **confirm** | Check that the pins fit 1.2 mm holes |
 | USB-C breakout, 22 x 12 mm, 6 pins, for the carrier board | bought | Its 5.1k CC resistors are on board. **Measure its hole positions before drilling**: the footprint takes them from a photo |
 | JST PH 2.0 mm 4-pin header, vertical, for the level sensor (J12) | check the sensor's box | DFRobot lists one loose PH2.0-4P connector with the sensor. A side-entry one fits the same holes |
-| 1x 3.5 mm stereo (3-contact) panel jack and plug | to buy | For the flow sensor |
-| Rubber grommets for the temperature, level and TDS cables, M2 and M3 screws | to buy | |
+| 1x 3.5 mm stereo (3-contact) panel jack and plug | to buy | For the flow sensor. Small type with an M6 threaded barrel, PJ-392A style, body up to 8 mm in diameter. The plug's housing can be up to 10 mm wide |
+| 3x rubber grommets for the temperature, level and TDS cables | to buy | For a 5.5 mm hole in a 1.5 mm wall, flange up to 7.5 mm. Slit them to fit around the cables |
+| 4x M3 x 8 screws for the case, head up to 6 mm wide; M2 and M3 screws for the boards | to buy | |
 | 4x M3 heat-set inserts, 3 mm long | to buy | For the enclosure front. Longer ones may not fit the 6 mm between the front face and the PCB |
 | 4x M3 spacers, 2.5 mm, nylon | to buy | Hold the TDS signal board on the carrier board |
 | Filament, PETG or ASA | bought | Handles warmth and humidity better than PLA |
@@ -210,9 +211,12 @@ aquarium, within reach of the 83 cm TDS probe lead.
 ```
 enclosure/
   aquarium-monitor.f3d     Fusion source
-  aquarium-monitor.step    neutral copy for other CAD tools
-  *.3mf                    print files: front, back, sensor mount
+  aquarium-monitor.step    printed parts only, for other CAD tools
+  *.3mf                    print files: front, back, two plungers, desk stand, sensor mount
 ```
+
+Front, back, plungers and desk stand are modelled. The files above are not exported yet. The sensor mount is still to be designed.
+The closed case is 130 x 72 x 23 mm. The [enclosure handover](handover-enclosure.md) describes the model and its assumed sizes.
 
 | Item | Size | Source |
 |---|---|---|
@@ -239,7 +243,8 @@ Requirements:
   long edge. Reset and Key1 are on the opposite long edge and stay inside: restart by unplugging USB.
 - USB-C, the flow sensor's jack and the temperature, level and TDS cables share one short side, opposite the ribbon.
   The cables enter through openings with grommets and are tied down inside. The TDS signal board sits on the carrier board, inside the case.
-- No openings on top. The plungers' long edge can face down if the display is rotated 180 degrees in the firmware.
+- The plungers are on the top edge. No other openings on top.
+- Two keyholes in the back take wall screws or the hooks of the desk stand.
 - The ribbon bends through the notch in the PCB's edge and reaches about 7 mm beyond the glass. Keep the case wall clear of it.
 - The USB-C breakout sticks out 1 mm past the PCB and its connector about 2 mm. Recess the inside of the side wall for
   the 22 mm wide breakout, and shape the opening so that a plug's housing fits.
@@ -263,7 +268,7 @@ Each phase ends with a check that must pass before the next one starts.
    *Done when:* every alert has been triggered on purpose, including with Wi-Fi off.
 5. **Carrier board and flow plumbing.** Mill, solder, fit connectors, install the flow sensor.
    *Done when:* the flow joint passes the 24 h leak test and all readings match phase 3.
-6. **Enclosure.** Measure the real parts, model in Fusion, print a small test piece for the
+6. **Enclosure.** Modelled early, from datasheets. Measure the real parts, correct the model, print a small test piece for the
    window and buttons, then print the full case and the level sensor mount.
    *Done when:* everything fits, buttons work, and the level reading is stable in its mount.
 7. **Home Assistant.** Dashboard and phone notification examples.
@@ -333,7 +338,7 @@ It is built in phase 5. It has not been milled or tested.
 ## 8. To measure or confirm
 
 1. Inner diameter of the Fluval hose, and the thread gender on the flow sensor. Check that the adapters fit both.
-2. Outline and active area of the actual ePaper panel, before modelling the case.
+2. Outline and active area of the actual ePaper panel, before printing the case.
 3. Normal TDS of the tank and normal filter flow, during calibration.
 4. Before milling the carrier board: size and hole positions of the USB-C breakout (17 mm apart) and the TDS signal board
    (35.4 x 25.2 mm between centres), and the size of the glass.
