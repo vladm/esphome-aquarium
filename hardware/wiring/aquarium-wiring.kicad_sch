@@ -1135,6 +1135,24 @@
 						)
 					)
 				)
+				(pin input line
+					(at -5.08 -10.16 0)
+					(length 5.08)
+					(name "RX"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin output line
 					(at -5.08 -15.24 0)
 					(length 5.08)
@@ -1145,7 +1163,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2666,7 +2684,7 @@
 		)
 		(uuid "de90c908-0cb8-57e4-bc7a-8457e1012a43")
 	)
-	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nLevel sensor RX wire: leave unconnected, insulate the end.\nC2 and C3 go close to the sensor connectors. C3 has polarity.\n\nJ1 powers the finished device. It shares the 5V line with the EE05's own USB-C:\nnever connect both at the same time.\nSensor jacks, 3.5 mm: tip = supply, ring = signal, sleeve = GND."
+	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nLevel sensor: its PH2.0 plug goes straight into J12. RX stays unconnected.\nC2 and C3 go close to the sensor connectors. C3 has polarity.\n\nJ1 powers the finished device. It shares the 5V line with the EE05's own USB-C:\nnever connect both at the same time.\nFlow sensor jack, 3.5 mm: tip = supply, ring = signal, sleeve = GND."
 		(exclude_from_sim no)
 		(at 17 152 0)
 		(effects
@@ -2725,6 +2743,10 @@
 	(no_connect
 		(at 106.68 53.34)
 		(uuid "2a96d0d8-70f5-50da-8571-60b30e7e99ec")
+	)
+	(no_connect
+		(at 241.3 64.77)
+		(uuid "2ada7ed3-2206-4b3c-83de-7bdc702d348b")
 	)
 	(no_connect
 		(at 114.3 81.28)
@@ -4403,7 +4425,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads"
+		(property "Footprint" "aquarium-wiring:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical_BigPads"
 			(at 246.38 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -4427,8 +4449,9 @@
 				(justify left)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "DFRobot ultrasonic level sensor SEN0311"
 			(at 246.38 54.61 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4445,6 +4468,9 @@
 		)
 		(pin "3"
 			(uuid "aa972a37-a5aa-52a2-af83-66cd0fee2e9e")
+		)
+		(pin "4"
+			(uuid "f8dae337-089e-4b0e-bbfe-f84d1ddf3e05")
 		)
 		(instances
 			(project "aquarium-wiring"

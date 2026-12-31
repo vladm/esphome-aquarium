@@ -44,10 +44,11 @@ enclosure designed in Fusion 360.
 | Capacitors: 1x 10 nF, 1x 100 nF, 1x 10 uF | bought | Flow filter and supply decoupling |
 | 2x 7-pin 2.54 mm headers | bought | Mount the EE05 on the carrier board |
 | Perfboard, keyed connectors | bought | No longer planned; spare |
-| 2.54 mm screw terminals for the carrier board: 4x 3-pin | **confirm** | Check that the pins fit 1.2 mm holes |
+| 2.54 mm screw terminals for the carrier board: 3x 3-pin | **confirm** | Check that the pins fit 1.2 mm holes |
 | USB-C breakout, 22 x 12 mm, 6 pins, for the carrier board | bought | Its 5.1k CC resistors are on board. **Measure its hole positions before drilling**: the footprint takes them from a photo |
-| 3x 3.5 mm stereo (3-contact) panel jacks and plugs | to buy | One each for temperature, level and flow |
-| Cable gland for the TDS probe, M2 and M3 screws | to buy | |
+| JST PH 2.0 mm 4-pin header, vertical, for the level sensor (J12) | check the sensor's box | DFRobot lists one loose PH2.0-4P connector with the sensor. A side-entry one fits the same holes |
+| 1x 3.5 mm stereo (3-contact) panel jack and plug | to buy | For the flow sensor |
+| Rubber grommets for the temperature, level and TDS cables, M2 and M3 screws | to buy | |
 | 4x M3 heat-set inserts, 3 mm long | to buy | For the enclosure front. Longer ones may not fit the 6 mm between the front face and the PCB |
 | 4x M3 spacers, 2.5 mm, nylon | to buy | Hold the TDS signal board on the carrier board |
 | Filament, PETG or ASA | bought | Handles warmth and humidity better than PLA |
@@ -220,15 +221,15 @@ enclosure/
 | TDS signal board | 42 x 32 mm | DFRobot |
 | ePaper glass, ribbon cable extends beyond it | 105.33 x 62.37 mm, about 0.9 mm thick | Good Display GDEQ0426T82, **assumed equivalent; measure the Seeed panel** |
 | ePaper active area | 92.8 x 55.68 mm | same, **measure** |
-| Carrier board | 123 x 62 mm, holes 115 x 54 mm apart | KiCad file |
+| Carrier board | 123 x 66 mm, holes 115 x 58 mm apart | KiCad file |
 
 Requirements:
 
 - **Front half:** window sized to the active area, which sits 3.5 mm off the glass centre, away from the ribbon, so its rim forms the ledge the glass rests on, with no pressure
-  points. Small snap clips hold the glass during assembly. Put them on the long sides, where the PCB does not cover
-  them, and keep the ribbon side free. Clips this short barely flex, so cut relief slots beside them.
+  points. Small snap clips hold the glass during assembly. Put them on the long sides, below
+  the PCB, which reaches 1.8 mm past the glass there, and keep the ribbon side free. Clips this short barely flex, so cut relief slots beside them.
 - Strips of soft foam, about 3 mm, between the PCB and the glass keep the glass seated. Keep them off solder joints.
-- **Mounting:** four 8 mm bosses with M3 heat-set inserts in the front half, at 115 x 54 mm, centred on the glass.
+- **Mounting:** four 8 mm bosses with M3 heat-set inserts in the front half, at 115 x 58 mm, centred on the glass.
   The PCB lies on them, matching 8 mm bosses on the back half press on it, and M3 screws go in from the back.
   The front bosses stand 3 mm above the back of the glass. This sets the gap between glass and PCB, and the ribbon length depends on it.
 - With a 2 mm front wall there are about 6 mm between the outer face and the PCB, so use 3 mm inserts and check that
@@ -236,8 +237,8 @@ Requirements:
 - Key2 and Key3 reachable from outside through printed plungers, about 18 mm long plus the case wall.
   The ribbon holds the EE05 at the middle of a short side, so its buttons sit 17.5 mm inside the screen's
   long edge. Reset and Key1 are on the opposite long edge and stay inside: restart by unplugging USB.
-- USB-C and the sensor jacks share one short side, opposite the ribbon. The TDS probe cable leaves
-  there too, through a gland. The TDS signal board sits on the carrier board, inside the case.
+- USB-C, the flow sensor's jack and the temperature, level and TDS cables share one short side, opposite the ribbon.
+  The cables enter through openings with grommets and are tied down inside. The TDS signal board sits on the carrier board, inside the case.
 - No openings on top. The plungers' long edge can face down if the display is rotated 180 degrees in the firmware.
 - The ribbon bends through the notch in the PCB's edge and reaches about 7 mm beyond the glass. Keep the case wall clear of it.
 - The USB-C breakout sticks out 1 mm past the PCB and its connector about 2 mm. Recess the inside of the side wall for
@@ -275,7 +276,7 @@ A single-sided board for home CNC milling is laid out and routed in
 [`hardware/wiring/aquarium-wiring.kicad_pcb`](../hardware/wiring/aquarium-wiring.kicad_pcb).
 It is built in phase 5. It has not been milled or tested.
 
-- 123 x 62 mm with an M3 hole in each corner, 4 mm from both edges. The holes lie 4.8 mm beyond the short sides of the
+- 123 x 66 mm with an M3 hole in each corner, 4 mm from both edges. The holes lie 4.8 mm beyond the short sides of the
   105.33 x 62.37 mm glass, so 8 mm bosses fit beside it. A 27 mm wide notch on the right edge lets the ribbon through.
 - Copper on the back only, 2 mm tracks, no vias or wire jumpers.
 - The screen sits behind the copper side, facing away from the board. The EE05 and the terminals face the back of the case.
@@ -289,7 +290,7 @@ It is built in phase 5. It has not been milled or tested.
 - The TDS signal board (MOD1) stands on four 2.5 mm M3 spacers, level with the USB-C breakout and the EE05, with nothing under it. Its signal connector points at the
   bottom edge and its probe connector at the top edge. Check that nothing on its underside is taller than 2.5 mm.
   Its hole positions were measured from a photo.
-- The USB-C breakout sticks out 1 mm past the left edge. Its two screws go through open slots in the edge, because
+- The USB-C breakout sits 1.5 mm below the middle of the left edge, to leave room for the cables, and sticks out 1 mm past it. Its two screws go through open slots in the edge, because
   whole holes no longer fit there.
 - The EE05 is mounted like the USB-C breakout: soldered on two 7-pin 2.54 mm header strips, whose plastic sets a 2.54 mm gap,
   plus four 2.5 mm high M2 stands. Trim the pins. Do not use sockets: they would lift it too far for the 24 mm ribbon.
@@ -297,12 +298,16 @@ It is built in phase 5. It has not been milled or tested.
 - **The EE05's pin rows are 22.30 mm apart (Seeed KiCad file),
   which is not a multiple of 2.54 mm, so the EE05 does not fit perfboard directly.**
 - Keep the strip between the EE05's Key2 and Key3 and the top edge clear for the plungers.
-- Sensors plug into 3.5 mm jacks in the case wall: tip = supply, ring = signal, sleeve = GND. Short wires run from the jacks
-  to 2.54 mm screw terminals, or straight into the same 1.2 mm holes. Plug and unplug sensors with the power off.
+- Flow: a 3.5 mm jack in the case wall, tip = supply, ring = signal, sleeve = GND, with short wires to J14.
+  Its contacts touch each other while the plug moves, so plug and unplug it with the power off.
+- Level: the sensor's own PH2.0 plug goes into J12, pins 1 VCC, 2 GND, 3 RX (unconnected), 4 TX. **Before the first use, check
+  with a multimeter that 3V3 and GND on J12 meet the sensor's VCC and GND wires.** The wire order in the plug is not documented.
+- J12's pads are only 1.5 mm wide because of the 2 mm pitch, with 0.5 mm gaps. Check them for shorts after milling.
+- Temperature: bare wires in J11. TDS: the probe plugs into the TDS signal board, whose signal cable goes to J13.
 - Terminal pins, seen from the component side with USB-C on the left, left to right: J14 (flow) signal, GND, 5V;
-  J12 (level) sensor TX, GND, 3V3; J13 (TDS) GND, 3V3, signal; J11 (temperature) data, GND, 3V3. J14 and J12 are
+  J12 (level) TX, RX, GND, 3V3; J13 (TDS) GND, 3V3, signal; J11 (temperature) data, GND, 3V3. J14 and J12 are
   on the top edge, J13 and J11 on the bottom edge. **The terminals are not keyed and the order differs.
-  Check every wire before powering up.** The level sensor's RX wire has no terminal: insulate its end.
+  Check every wire before powering up.**
 - JP1 still stays open until TP1 is measured, as in the bench test.
 
 ## 6. Risks

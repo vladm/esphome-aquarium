@@ -114,6 +114,24 @@
 					)
 				)
 			)
+			(pin input line
+				(at -5.08 -10.16 0)
+				(length 5.08)
+				(name "RX"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin output line
 				(at -5.08 -15.24 0)
 				(length 5.08)
@@ -124,7 +142,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
