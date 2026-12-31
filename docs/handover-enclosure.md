@@ -55,7 +55,7 @@ The closed case is 130 x 72 x 23 mm.
 | Component | Contents |
 |---|---|
 | `Reference` | Display with ribbon, EE05, flow jack, cables, plugs, screws and the imported carrier board. Not printed |
-| `FrontHalf` | Window, four bosses for inserts, glass ribs, four snap clips, the whole hole for the flow jack, lower halves of the three cable openings |
+| `FrontHalf` | Window, four bosses for inserts, glass ribs, recess for the display's driver chip, four snap clips, the whole hole for the flow jack, lower halves of the three cable openings |
 | `BackHalf` | Counterbored bosses, plunger guide, cable tie posts, bottom vents, USB-C opening, upper halves of the cable openings, two keyholes, engraved labels |
 | `PlungerKey2`, `PlungerKey3` | One plunger each. Lay them into the back half before closing the case |
 | `Stand` | Desk stand, 68 mm wide, screen leans back 15 degrees. Its round hooks go into the keyholes of the back half |
@@ -178,10 +178,14 @@ of the board and +z points to the back of the case. All values in mm.
 
 - **The window is not centred.** The active area sits 3.5 mm away from the ribbon side. The ledge can be about 2.8 mm wide
   on the USB side, 9.8 mm on the ribbon side and 3.3 mm on the long sides.
-- **Driver chip under the rim, not in the model yet.** The display's driver chip sits on the front of the glass near the ribbon,
-  covered in silicone. The rim is solid there and could press on it and crack the glass. Cut a recess about 0.5 mm deep into the
-  rim, x 48 to 53, y -13 to 13. The drawing does not give the chip's height: check it on the real panel.
-- **Silicone at the ribbon edge.** It may stick out up to 1 mm past the glass. Keep the ribs and walls clear of it.
+- **Driver chip under the rim.** The display's driver chip sits on the front of the glass near the ribbon, covered in silicone. The front
+  half has a recess for it, 0.5 mm deep, x 48 to 54, y -14 to 14 (`chipRecessX`, `chipRecessEndX`, `chipRecessW`, `chipRecessD`).
+  On the drawing, the film layers on the front of the glass (about 0.43 mm thick) end before the chip. Together with the recess, that
+  leaves about 0.43 + 0.5 = 0.9 mm for chip and silicone.
+  The drawing does not give the chip's height: check it on the real panel. The recess leaves 1.5 mm of front wall.
+- **Silicone at the ribbon edge.** It may stick out up to 1 mm past the glass. The recess has room for it along the ribbon. The two glass ribs
+  on that side, y 14.5 to 19.5 and -19.5 to -14.5, are only 0.2 mm from the edge of the glass. If the real silicone reaches them, move them
+  further from the middle (`ribY`).
 - **Protective film and pull tape.** Remove both before fitting the glass. The tape sticks out past the glass at the ribbon end.
 - **Bosses.** An 8 mm wide boss leaves 0.8 mm to the glass. Do not make the bosses larger.
 - **Long sides.** The board reaches 1.8 mm past the glass there. The long walls must clear the board, and the snap clips must stay
@@ -200,7 +204,7 @@ of the board and +z points to the back of the case. All values in mm.
   cables run from the USB side above the TDS board, or along the long edges. Keep them out of the plunger area.
 - **TDS probe plug.** It is inserted from the +y side. Keep the space between the TDS board and the long wall free there, x -40 to -24.
 - **Plungers.** 17.5 mm from the key to the edge of the glass, plus the clip space and the wall. Keep x 37 to 50, y 13 to 33 clear.
-- **Ribbon.** Its wide part sits 1.6 mm towards the plungers, not in the centre as in the model. It bulges to x of about 60. Leave space between it and the end wall, and no sharp edges.
+- **Ribbon.** Its wide part sits 1.6 mm towards the plungers (`ribbonY`), about 1.2 mm from the nearest glass rib. The model is simplified and shows it 23.5 mm wide up to the connector. It bulges to x of about 60. Leave space between it and the end wall, and no sharp edges.
 - **Wi-Fi antenna.** Its position is not recorded and it is not in the model. Find it on the real board and keep metal and cables away from it.
 - **Material and environment.** PETG or ASA. Low vents only, no openings on top except the plungers. Splash-resistant, not waterproof.
 

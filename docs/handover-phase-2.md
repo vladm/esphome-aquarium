@@ -8,9 +8,9 @@ Written 2026-12-30, at commit `ca8bdcc`. Read this with the
 | Item | State |
 |---|---|
 | Phase 1 firmware | Written. Rebuilt from a clean copy: compiles on ESPHome 2026.12.3, 11.8% of the app slot. The test-card variant compiles too, with the phase 2 sensors included |
-| Phase 1 hardware checks | **Not done, no hardware yet.** Phase 1 is code-complete, not finished |
+| Phase 1 hardware checks | **Not done yet.** Phase 1 is code-complete, not finished |
 | Phase 2 firmware | Written (part 2a done). Compiles together with phase 1, 12.4% of the app slot |
-| Hardware | None on hand |
+| Hardware | Some parts are bought, see the parts list in the plan. No hardware test has been done |
 
 Phase 2 therefore has two parts. **2a** is done. **2b** waits for hardware, and
 starts with the phase 1 checks.
@@ -132,6 +132,9 @@ about 1120 ppm at the sensor's 2.3 V maximum, above the rated 1000 ppm, so treat
 over 1000 as out of range.
 
 ## 2b. Bench test, when hardware arrives
+
+Power everything from the EE05's own USB-C. Do not use the carrier board's USB-C (J1) here: it cannot power the ESP32 without the
+wire bridge described in the plan, and the two USB-C ports must never be connected at the same time.
 
 ### First, finish phase 1
 

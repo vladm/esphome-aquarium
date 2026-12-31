@@ -8,7 +8,7 @@
 		(title "Aquarium monitor: sensor wiring")
 		(date "2026-12-30")
 		(rev "0.1")
-		(comment 1 "Bench test and perfboard. Not yet tested on hardware")
+		(comment 1 "Bench test and carrier board. Not yet tested on hardware")
 	)
 	(lib_symbols
 		(symbol "+5V_1"

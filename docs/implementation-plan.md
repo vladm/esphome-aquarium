@@ -25,7 +25,7 @@ enclosure designed in Fusion 360.
 | Alerts | Decided on the device, shown on screen, exposed to HA | On-screen alerts still work when Wi-Fi or HA is down. HA sends phone notifications |
 | Limits and units | Set in the firmware config; Celsius and litres by default | One place to edit, then update over the air |
 | Enclosure | 3D-printed, parametric Fusion 360 design kept in this repo | See section 4 |
-| Power | USB-C, 5 V, 1 A or more | The header provides 5 V for the flow sensor |
+| Power | USB-C, 5 V, 1 A or more | The flow sensor needs 5 V. The carrier board's USB-C (J1) powers the finished device, the EE05's own USB-C the bench test |
 
 ## 2. Hardware
 
@@ -52,6 +52,7 @@ enclosure designed in Fusion 360.
 | 1x 3.5 mm stereo (3-contact) panel jack | bought | For the flow sensor. Measured: thread 5.75 mm in diameter and 4.5 mm long, body 7.8 mm in diameter, 16 mm long without its 7 mm contacts. **Confirm that it has 3 contacts** |
 | 1x 3.5 mm stereo (3-contact) plug | to buy | For the flow sensor's cable. Its housing can be up to 10 mm wide |
 | 3x rubber grommets for the temperature, level and TDS cables | to buy | For a 5.5 mm hole in a 1.5 mm wall, flange up to 7.5 mm. Slit them to fit around the cables |
+| About 1 cm of thin insulated wire | to buy | The 5 V bridge on the EE05, see [Carrier board prototype](#carrier-board-prototype) |
 | 4x M3 x 8 screws for the case, head up to 6 mm wide; M2 and M3 screws for the boards | to buy | |
 | 4x M3 heat-set inserts, 3 mm long | to buy | For the enclosure front. Longer ones may not fit the 6 mm between the front face and the PCB |
 | 4x M3 spacers, 2.5 mm, nylon | to buy | Hold the TDS signal board on the carrier board |
@@ -238,6 +239,7 @@ Requirements:
 - **Front half:** window sized to the active area, which sits 3.5 mm off the glass centre, away from the ribbon, so its rim forms the ledge the glass rests on, with no pressure
   points. Small snap clips hold the glass during assembly. Put them on the long sides, below
   the PCB, which reaches 1.8 mm past the glass there, and keep the ribbon side free. Clips this short barely flex, so cut relief slots beside them.
+- The front half has a 0.5 mm deep recess over the display's driver chip, which sits on the front of the glass near the ribbon.
 - Strips of soft foam, about 3 mm, between the PCB and the glass keep the glass seated. Keep them off solder joints.
 - **Mounting:** four 8 mm bosses with M3 heat-set inserts in the front half, at 115 x 58 mm, centred on the glass.
   The PCB lies on them, matching 8 mm bosses on the back half press on it, and M3 screws go in from the back.
