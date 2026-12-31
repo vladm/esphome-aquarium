@@ -11,6 +11,145 @@
 		(comment 1 "Bench test and perfboard. Not yet tested on hardware")
 	)
 	(lib_symbols
+		(symbol "+5V_1"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_1_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:TestPoint"
 			(pin_numbers
 				(hide yes)
@@ -596,6 +735,121 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "GND_1"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_1_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1632,6 +1886,223 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "aquarium-wiring:USB_C_Breakout"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 1.27 12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "USB_C_Breakout"
+				(at 1.27 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "aquarium-wiring:USB_C_Breakout_22x12mm_BigPads"
+				(at 1.27 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 1.27 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "USB-C breakout board, 22 x 12 mm, six 2.54 mm pins, 5.1k CC resistors on board. Hole positions estimated from the listing photo. Origin: board centre."
+				(at 1.27 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package" "USB_C_Breakout_22x12mm_BigPads"
+				(at 1.27 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "USB_C_Breakout_22x12mm_BigPads"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "USB_C_Breakout_22x12mm_BigPads"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USB_C_Breakout_0_1"
+				(rectangle
+					(start -5.08 10.16)
+					(end 5.08 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "USB_C_Breakout_1_1"
+				(pin passive line
+					(at 7.62 7.62 180)
+					(length 2.54)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "CC1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 2.54)
+					(name "CC2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_names
@@ -2195,7 +2666,7 @@
 		)
 		(uuid "de90c908-0cb8-57e4-bc7a-8457e1012a43")
 	)
-	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nLevel sensor RX wire: leave unconnected, insulate the end.\nC2 and C3 go close to the sensor connectors. C3 has polarity."
+	(text "J2 pin 1 and J4 pin 7 are the two pins nearest the USB-C port.\nJ2 and J4 are Seeed's names for the headers on the EE05 board.\nThe ePaper display uses its own ribbon connector.\n\nLevel sensor RX wire: leave unconnected, insulate the end.\nC2 and C3 go close to the sensor connectors. C3 has polarity.\n\nJ1 powers the finished device. It shares the 5V line with the EE05's own USB-C:\nnever connect both at the same time.\nSensor jacks, 3.5 mm: tip = supply, ring = signal, sleeve = GND."
 		(exclude_from_sim no)
 		(at 17 152 0)
 		(effects
@@ -2206,7 +2677,7 @@
 		)
 		(uuid "e04f6f11-7c0a-5c44-bb10-70190cea2a27")
 	)
-	(text "RIGHT (J4)\n7  5V  -  flow sensor, R2, C3\n6  GND  -  everything\n5  3V3  -  other sensors, R1, C2\n4  GPIO13  -  flow\n3  GPIO12  -  level\n2  GPIO11  -  spare\n1  GPIO42  -  spare"
+	(text "RIGHT (J4)\n7  5V  -  J1, flow sensor, R2, C3\n6  GND  -  everything\n5  3V3  -  other sensors, R1, C2\n4  GPIO13  -  flow\n3  GPIO12  -  level\n2  GPIO11  -  spare\n1  GPIO42  -  spare"
 		(exclude_from_sim no)
 		(at 78 127 0)
 		(effects
@@ -2248,12 +2719,28 @@
 		(uuid "e50f3eae-627a-57d7-b145-28c13167d5aa")
 	)
 	(no_connect
+		(at 114.3 78.74)
+		(uuid "222e10d0-c683-4963-88f3-ec5df752b509")
+	)
+	(no_connect
 		(at 106.68 53.34)
 		(uuid "2a96d0d8-70f5-50da-8571-60b30e7e99ec")
 	)
 	(no_connect
+		(at 114.3 81.28)
+		(uuid "36b41abf-e2cc-4803-98d7-a571e8398417")
+	)
+	(no_connect
 		(at 45.72 43.18)
 		(uuid "43e0cbe0-35d9-5b60-b08e-81478e54917b")
+	)
+	(no_connect
+		(at 114.3 86.36)
+		(uuid "9c577b79-b2e1-4d83-b8c9-be77650266ed")
+	)
+	(no_connect
+		(at 114.3 83.82)
+		(uuid "a220bca2-882a-4725-b8d9-46478c1e8f20")
 	)
 	(no_connect
 		(at 45.72 33.02)
@@ -2327,6 +2814,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 76.2) (xy 121.92 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f2e70f7-4081-42b2-896b-fff5b379ceac")
+	)
+	(wire
+		(pts
 			(xy 241.3 129.54) (xy 233.68 129.54)
 		)
 		(stroke
@@ -2334,6 +2831,16 @@
 			(type default)
 		)
 		(uuid "58b38b31-7271-5362-b586-ad834174f871")
+	)
+	(wire
+		(pts
+			(xy 114.3 73.66) (xy 121.92 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6821ebf4-10e3-46c8-a2b1-7250affdb94c")
 	)
 	(wire
 		(pts
@@ -3371,6 +3878,109 @@
 		)
 	)
 	(symbol
+		(lib_id "aquarium-wiring:USB_C_Breakout")
+		(at 106.68 81.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "334bd456-add5-42ed-b039-aa4b74e52098")
+		(property "Reference" "J1"
+			(at 106.68 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB-C breakout"
+			(at 106.68 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "aquarium-wiring:USB_C_Breakout_22x12mm_BigPads"
+			(at 107.95 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB-C breakout board, 22 x 12 mm, six 2.54 mm pins, 5.1k CC resistors on board. Hole positions estimated from the listing photo. Origin: board centre."
+			(at 107.95 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "USB_C_Breakout_22x12mm_BigPads"
+			(at 107.95 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c37255cd-0a2c-459d-820e-d84de0e21f45")
+		)
+		(pin "2"
+			(uuid "24b7c42b-7134-4a10-b501-255377c8da11")
+		)
+		(pin "3"
+			(uuid "b4de3a62-9fb8-48cc-8d4c-2aad5d6f6e09")
+		)
+		(pin "4"
+			(uuid "36dadaa1-56d3-4372-ae95-4c84045335c2")
+		)
+		(pin "5"
+			(uuid "0f612c1b-5d42-4df3-8f55-6f5677038776")
+		)
+		(pin "6"
+			(uuid "b4da7486-867a-4dc3-93e7-424db9c0fce4")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 76.2 86.36 0)
 		(unit 1)
@@ -3793,7 +4403,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads_Reversed"
+		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads"
 			(at 246.38 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -4205,7 +4815,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads_Reversed"
+		(property "Footprint" "aquarium-wiring:ScrewTerminal_1x03_P2.54mm_BigPads"
 			(at 246.38 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -4414,6 +5024,86 @@
 			(project "aquarium-wiring"
 				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
 					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "+5V_1")
+		(lib_id "power:+5V")
+		(at 121.92 73.66 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "789816e7-b8c0-4654-8756-7b83373bd583")
+		(property "Reference" "#PWR020"
+			(at 121.92 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 125.73 73.6599 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 121.92 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ec52bb6-af72-4fa7-9ede-b046f40c36bd")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -4650,6 +5340,86 @@
 			(project "aquarium-wiring"
 				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
 					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "GND_1")
+		(lib_id "power:GND")
+		(at 121.92 76.2 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a4251109-84ec-4887-9fda-5c08d80abfb0")
+		(property "Reference" "#PWR021"
+			(at 121.92 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 125.73 76.1999 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 121.92 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bca68555-b0a2-46ff-b5e1-cb68050a2b18")
+		)
+		(instances
+			(project "aquarium-wiring"
+				(path "/7c17fe78-5d72-5c7e-ad45-cf2d4569b3f9"
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)

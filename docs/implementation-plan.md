@@ -1,7 +1,9 @@
 # Aquarium monitor: implementation plan
 
-Status: phase 1 and 2 firmware is written and compiles. Nothing has been tested on hardware yet.
-Next: the bench test, part 2b of the [phase 2 handover](handover-phase-2.md), when hardware arrives.
+Status, 2026-12-31: phase 1 and 2 firmware is written and compiles. The carrier board is laid out to fit the enclosure
+concept, but not milled. Nothing has been tested on hardware yet.
+Next: design the enclosure, see the [enclosure handover](handover-enclosure.md). The bench test, part 2b of the
+[phase 2 handover](handover-phase-2.md), starts when hardware arrives.
 
 An ESP32-S3 board that measures temperature, TDS, water level and filter flow in a
 freshwater guppy tank, publishes them to Home Assistant (HA) through ESPHome, and shows
@@ -12,7 +14,7 @@ enclosure designed in Fusion 360.
 
 | Topic | Decision | Why |
 |---|---|---|
-| Custom PCB | **Not needed.** Perfboard with plug-in connectors | All sensors fit on free EE05 header pins; the only added parts are 4 resistors and a few capacitors |
+| Custom PCB | Home-milled single-sided carrier board | Holds the EE05, the TDS board and USB-C, and fixes them and the screen in the enclosure. Few parts: 4 resistors and 3 capacitors. Replaces the earlier perfboard plan |
 | Tank | Freshwater, guppies only for now | TDS sensor range (0-1000 ppm) fits. Still no brass or copper in the water path, so shrimp can be added later |
 | Filter | Fluval 206 | Rated 780 L/h = 13 L/min (about 72 Hz from the sensor). Real flow will be lower, but should be well above the sensor's 1 L/min minimum |
 | Flow | Inline on the canister filter's return hose | Hall sensor needs a hose. The return side carries filtered water, so less debris |
@@ -40,9 +42,14 @@ enclosure designed in Fusion 360.
 | Short length of smooth hose | **may be needed** | The Fluval hose is ribbed, and a clamp may not seal on ribs. Test the joint before relying on it |
 | Resistors: 2x 4.7k, 1x 10k, 1x 20k | bought | |
 | Capacitors: 1x 10 nF, 1x 100 nF, 1x 10 uF | bought | Flow filter and supply decoupling |
-| Perfboard, 2x 7-pin 2.54 mm headers, keyed connectors | bought | |
-| 2.54 mm screw terminals for the carrier board: 4x 3-pin | **confirm** | Not needed for the perfboard. Check that the pins fit 1.2 mm holes |
-| Cable glands, M2 screws | to buy | |
+| 2x 7-pin 2.54 mm headers | bought | Mount the EE05 on the carrier board |
+| Perfboard, keyed connectors | bought | No longer planned; spare |
+| 2.54 mm screw terminals for the carrier board: 4x 3-pin | **confirm** | Check that the pins fit 1.2 mm holes |
+| USB-C breakout, 22 x 12 mm, 6 pins, for the carrier board | bought | Its 5.1k CC resistors are on board. **Measure its hole positions before drilling**: the footprint takes them from a photo |
+| 3x 3.5 mm stereo (3-contact) panel jacks and plugs | to buy | One each for temperature, level and flow |
+| Cable gland for the TDS probe, M2 and M3 screws | to buy | |
+| 4x M3 heat-set inserts, 3 mm long | to buy | For the enclosure front. Longer ones may not fit the 6 mm between the front face and the PCB |
+| 4x M3 spacers, 2.5 mm, nylon | to buy | Hold the TDS signal board on the carrier board |
 | Filament, PETG or ASA | bought | Handles warmth and humidity better than PLA |
 
 ### Pin map
@@ -213,15 +220,28 @@ enclosure/
 | TDS signal board | 42 x 32 mm | DFRobot |
 | ePaper glass, ribbon cable extends beyond it | 105.33 x 62.37 mm, about 0.9 mm thick | Good Display GDEQ0426T82, **assumed equivalent; measure the Seeed panel** |
 | ePaper active area | 92.8 x 55.68 mm | same, **measure** |
-| Perfboard, connectors | set in phase 5 | measure the finished board |
+| Carrier board | 123 x 62 mm, holes 115 x 54 mm apart | KiCad file |
 
 Requirements:
 
-- Front window sized to the active area, with the glass supported on a flat ledge and no
-  pressure points. Leave room for the ribbon cable to bend gently.
-- USB-C, reset and the three buttons reachable from outside. The buttons are on both long
-  edges of the EE05, so the design needs printed plungers or flexible tabs.
-- All cables leave from the bottom through glands or strain reliefs. No openings on top.
+- **Front half:** window sized to the active area, which sits 3.5 mm off the glass centre, away from the ribbon, so its rim forms the ledge the glass rests on, with no pressure
+  points. Small snap clips hold the glass during assembly. Put them on the long sides, where the PCB does not cover
+  them, and keep the ribbon side free. Clips this short barely flex, so cut relief slots beside them.
+- Strips of soft foam, about 3 mm, between the PCB and the glass keep the glass seated. Keep them off solder joints.
+- **Mounting:** four 8 mm bosses with M3 heat-set inserts in the front half, at 115 x 54 mm, centred on the glass.
+  The PCB lies on them, matching 8 mm bosses on the back half press on it, and M3 screws go in from the back.
+  The front bosses stand 3 mm above the back of the glass. This sets the gap between glass and PCB, and the ribbon length depends on it.
+- With a 2 mm front wall there are about 6 mm between the outer face and the PCB, so use 3 mm inserts and check that
+  the screws end before the front wall. Counterbore the back bosses to keep the screws short.
+- Key2 and Key3 reachable from outside through printed plungers, about 18 mm long plus the case wall.
+  The ribbon holds the EE05 at the middle of a short side, so its buttons sit 17.5 mm inside the screen's
+  long edge. Reset and Key1 are on the opposite long edge and stay inside: restart by unplugging USB.
+- USB-C and the sensor jacks share one short side, opposite the ribbon. The TDS probe cable leaves
+  there too, through a gland. The TDS signal board sits on the carrier board, inside the case.
+- No openings on top. The plungers' long edge can face down if the display is rotated 180 degrees in the firmware.
+- The ribbon bends through the notch in the PCB's edge and reaches about 7 mm beyond the glass. Keep the case wall clear of it.
+- The USB-C breakout sticks out 1 mm past the PCB and its connector about 2 mm. Recess the inside of the side wall for
+  the 22 mm wide breakout, and shape the opening so that a plug's housing fits.
 - Low vents only. Splash-resistant, not waterproof.
 - Keep the Wi-Fi antenna away from metal and cables.
 - A separate clip-on mount holds the A02YYUW about 10 cm above the water.
@@ -240,7 +260,7 @@ Each phase ends with a check that must pass before the next one starts.
    *Done when:* results are recorded in `docs/calibration.md`.
 4. **Display and alerts.** Full layout, graphs, thresholds, maintenance mode.
    *Done when:* every alert has been triggered on purpose, including with Wi-Fi off.
-5. **Perfboard and flow plumbing.** Solder, fit connectors, install the flow sensor.
+5. **Carrier board and flow plumbing.** Mill, solder, fit connectors, install the flow sensor.
    *Done when:* the flow joint passes the 24 h leak test and all readings match phase 3.
 6. **Enclosure.** Measure the real parts, model in Fusion, print a small test piece for the
    window and buttons, then print the full case and the level sensor mount.
@@ -253,18 +273,35 @@ Each phase ends with a check that must pass before the next one starts.
 
 A single-sided board for home CNC milling is laid out and routed in
 [`hardware/wiring/aquarium-wiring.kicad_pcb`](../hardware/wiring/aquarium-wiring.kicad_pcb).
-It could replace the perfboard in phase 5. It has not been milled or tested.
+It is built in phase 5. It has not been milled or tested.
 
-- 64 x 63 mm, copper on the back only, 2 mm tracks, no vias or wire jumpers.
-- The 3V3 rail runs flush with the top edge, with GND copper beside it. Remove burrs there after cutting the outline.
-- The EE05 is soldered to the board with hookup wire, on four M2 spacers about 3 mm high. Sockets would lift it too far for the
-  24 mm ribbon. Only seven wires are needed: J2-1, J2-6 and J4-3 to J4-7. Use wire that fits the EE05's 0.89 mm holes.
+- 123 x 62 mm with an M3 hole in each corner, 4 mm from both edges. The holes lie 4.8 mm beyond the short sides of the
+  105.33 x 62.37 mm glass, so 8 mm bosses fit beside it. A 27 mm wide notch on the right edge lets the ribbon through.
+- Copper on the back only, 2 mm tracks, no vias or wire jumpers.
 - The screen sits behind the copper side, facing away from the board. The EE05 and the terminals face the back of the case.
+  The gap to the screen is about 3 mm: trim all leads and use low-profile M3 screws.
+- Seen from the component side, USB-C (J1) is at the left edge and the ribbon at the right.
+  From the front of the device this is reversed.
+- J1 powers the finished device; the EE05's own USB-C is inside the case. **Both feed the same 5 V line, so never
+  connect both at the same time.** J1 carries power only.
+- There are about 16 mm between the EE05's own USB-C and the TDS signal board: enough for a short or right-angle plug.
+  With a longer plug, flash before fitting the TDS board.
+- The TDS signal board (MOD1) stands on four 2.5 mm M3 spacers, level with the USB-C breakout and the EE05, with nothing under it. Its signal connector points at the
+  bottom edge and its probe connector at the top edge. Check that nothing on its underside is taller than 2.5 mm.
+  Its hole positions were measured from a photo.
+- The USB-C breakout sticks out 1 mm past the left edge. Its two screws go through open slots in the edge, because
+  whole holes no longer fit there.
+- The EE05 is mounted like the USB-C breakout: soldered on two 7-pin 2.54 mm header strips, whose plastic sets a 2.54 mm gap,
+  plus four 2.5 mm high M2 stands. Trim the pins. Do not use sockets: they would lift it too far for the 24 mm ribbon.
+  Test that the pins fit the EE05's 0.89 mm holes before soldering.
 - **The EE05's pin rows are 22.30 mm apart (Seeed KiCad file),
   which is not a multiple of 2.54 mm, so the EE05 does not fit perfboard directly.**
-- The sensors connect to 2.54 mm screw terminals, with the wires entering from the top edge. The holes are 1.2 mm.
-  Seen from the component side, left to right: J14 (flow) 5V, GND, signal; J12 (level) 3V3, GND, sensor TX;
-  J11 (temperature) 3V3, GND, data; J13 (TDS) signal, 3V3, GND. **The terminals are not keyed and J13 has a different order.
+- Keep the strip between the EE05's Key2 and Key3 and the top edge clear for the plungers.
+- Sensors plug into 3.5 mm jacks in the case wall: tip = supply, ring = signal, sleeve = GND. Short wires run from the jacks
+  to 2.54 mm screw terminals, or straight into the same 1.2 mm holes. Plug and unplug sensors with the power off.
+- Terminal pins, seen from the component side with USB-C on the left, left to right: J14 (flow) signal, GND, 5V;
+  J12 (level) sensor TX, GND, 3V3; J13 (TDS) GND, 3V3, signal; J11 (temperature) data, GND, 3V3. J14 and J12 are
+  on the top edge, J13 and J11 on the bottom edge. **The terminals are not keyed and the order differs.
   Check every wire before powering up.** The level sensor's RX wire has no terminal: insulate its end.
 - JP1 still stays open until TP1 is measured, as in the bench test.
 
@@ -293,6 +330,9 @@ It could replace the perfboard in phase 5. It has not been milled or tested.
 1. Inner diameter of the Fluval hose, and the thread gender on the flow sensor. Check that the adapters fit both.
 2. Outline and active area of the actual ePaper panel, before modelling the case.
 3. Normal TDS of the tank and normal filter flow, during calibration.
+4. Before milling the carrier board: size and hole positions of the USB-C breakout (17 mm apart) and the TDS signal board
+   (35.4 x 25.2 mm between centres), and the size of the glass.
+5. Button functions: only Key2 and Key3 are reachable in the case, so the page change planned for Key1 has to move.
 
 ## Sources
 

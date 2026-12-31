@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Two 1x7 2.54 mm pad rows for the Seeed EE05, wired with hookup wire, plus its four M2 support holes. Positions from Seeed's V1.11 board file. Origin: board centre.")
+	(descr "Two 1x7 2.54 mm pad rows for the Seeed EE05, mounted on two pin header strips (2.54 mm gap), plus its four M2 support holes. Positions from Seeed's V1.11 board file. Origin: board centre.")
 	(property "Reference" "REF**"
 		(at 0 -13.63 0)
 		(layer "F.SilkS")
@@ -238,6 +238,28 @@
 		(uuid "3600361d-7c1b-4cc2-8d80-2cecd49d8ed4")
 	)
 	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x07_P2.54mm_Vertical.step"
+		(offset
+			(xyz -23.091 -11.121 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -90)
+		)
+	)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x07_P2.54mm_Vertical.step"
+		(offset
+			(xyz -23.131 11.179 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -90)
+		)
+	)
 	(model "${KIPRJMOD}/aquarium-wiring.3dshapes/EE05.wrl"
 		(offset
 			(xyz 0 0 0)

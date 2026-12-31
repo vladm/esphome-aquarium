@@ -1,0 +1,295 @@
+(footprint "TDS_Board_42x32mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Place for the DFRobot SEN0244 signal board, 42 x 32 mm, on four 2.5 mm M3 spacers. Probe connector at -x, signal connector at +x. Hole positions measured from the listing photo. Keep parts out from under it. Origin: board centre.")
+	(property "Reference" "REF**"
+		(at 0 -17.2 0)
+		(layer "F.SilkS")
+		(uuid "42916042-2989-41e6-a801-9171f926a914")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "TDS_Board_42x32mm"
+		(at 0 17.2 0)
+		(layer "F.Fab")
+		(uuid "ad3ff910-67ac-40ed-95b2-551b6d35e241")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d9cf83ea-12da-41e8-8b47-200229f70885")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f7261b0c-72ab-466f-b839-4020622180c8")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -21 -14)
+		(end -19 -16)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "fe3956fb-6b55-412c-98ef-33d27143cb4d")
+	)
+	(fp_line
+		(start -21 14)
+		(end -21 -14)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "64d82b55-48f0-426e-9981-b62519917d77")
+	)
+	(fp_line
+		(start -19 -16)
+		(end 19 -16)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b81b450d-a1bc-4ff2-beb4-bff294c203bc")
+	)
+	(fp_line
+		(start -19 16)
+		(end -21 14)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "3f18dca6-616f-49b6-8937-7786a469440e")
+	)
+	(fp_line
+		(start 19 -16)
+		(end 21 -14)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "db1c7bd9-5025-4a4d-ac85-7d60607139f7")
+	)
+	(fp_line
+		(start 19 16)
+		(end -19 16)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d332815b-a58f-4c39-83d0-5bf408033fc9")
+	)
+	(fp_line
+		(start 21 -14)
+		(end 21 14)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d5a70004-aebb-4567-ba04-a49a474883fc")
+	)
+	(fp_line
+		(start 21 14)
+		(end 19 16)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d2163a94-4fdd-4099-a0fd-e4b8c3d1d6c7")
+	)
+	(fp_circle
+		(center -17.7 -12.6)
+		(end -14.5 -12.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "fa23965c-2edc-4b29-8418-12443d6cbe21")
+	)
+	(fp_circle
+		(center -17.7 12.6)
+		(end -14.5 12.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "6e98a9fb-7953-44ab-a18b-0c2478f7b511")
+	)
+	(fp_circle
+		(center 17.7 -12.6)
+		(end 20.9 -12.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "27cf944e-52cf-44e3-9632-85d0c54536d9")
+	)
+	(fp_circle
+		(center 17.7 12.6)
+		(end 20.9 12.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "97921a5e-b17c-4f5a-b6a8-23cc31b43774")
+	)
+	(fp_line
+		(start -21 -14)
+		(end -19 -16)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d7db5e53-9ecb-4b1f-9e7d-c2093001d8b5")
+	)
+	(fp_line
+		(start -21 14)
+		(end -21 -14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e8c2ec7b-f03d-443d-81c6-09568b752cb2")
+	)
+	(fp_line
+		(start -19 -16)
+		(end 19 -16)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5e69174a-aaef-411c-b5e6-38f8b50024ae")
+	)
+	(fp_line
+		(start -19 16)
+		(end -21 14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e298a034-1043-4b6c-bbc3-b8eae4e78441")
+	)
+	(fp_line
+		(start 19 -16)
+		(end 21 -14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "acaee171-7844-4661-89ff-7012a293afbb")
+	)
+	(fp_line
+		(start 19 16)
+		(end -19 16)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "606acd64-2062-4a6d-858e-1f2664df3aa0")
+	)
+	(fp_line
+		(start 21 -14)
+		(end 21 14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a755d046-ac39-49ec-89c7-2163083b0ad3")
+	)
+	(fp_line
+		(start 21 14)
+		(end 19 16)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "7ea2c047-4063-4716-9abc-b2461e9fc231")
+	)
+	(pad "" np_thru_hole circle
+		(at -17.7 -12.6)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "74c0827c-ac7a-4689-a871-b667c23234cb")
+	)
+	(pad "" np_thru_hole circle
+		(at -17.7 12.6)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "6679e173-76ae-4140-8bf0-eac0680a5267")
+	)
+	(pad "" np_thru_hole circle
+		(at 17.7 -12.6)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "38cf4700-69ae-49ad-a9e5-5fb3e328a4ac")
+	)
+	(pad "" np_thru_hole circle
+		(at 17.7 12.6)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "ce2e8e4e-92cb-4a87-b23f-6bff414c5c5e")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/aquarium-wiring.3dshapes/TDS_Board_42x32mm.step"
+		(offset
+			(xyz 0 0 2.54)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
